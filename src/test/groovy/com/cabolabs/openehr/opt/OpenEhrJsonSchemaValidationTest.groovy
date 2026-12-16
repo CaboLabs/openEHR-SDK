@@ -283,6 +283,56 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
       }
    }
 
+   private Set<ValidationMessage> validateElementValue(String flavor, String version, String type, String value)
+   {
+      def status = ehrStatusWith(version, [
+         _type: 'ITEM_TREE',
+         name: [_type: 'DV_TEXT', value: 'tree'],
+         archetype_node_id: 'at0002',
+         items: [[
+            _type: 'ELEMENT',
+            name: [_type: 'DV_TEXT', value: 'element'],
+            archetype_node_id: 'at0001',
+            value: [_type: type, value: value]
+         ]]
+      ])
+      return new JsonInstanceValidation(flavor, version).validate(status)
+   }
+
+   // the schemas that constrain the format of DV_TIME.value and DV_DURATION.value
+   private static final List SCHEMAS_WITH_TIME_FORMATS = [['rm', '1.0.2'], ['api', '1.0.2'], ['rm', '1.0.3']]
+
+   private void assertValues(String type, List valid, List invalid)
+   {
+      SCHEMAS_WITH_TIME_FORMATS.each { flavor, version ->
+         valid.each { value ->
+            def errors = validateElementValue(flavor, version, type, value)
+            assert !errors, "$flavor $version $type '$value' should be valid: $errors"
+         }
+         invalid.each { value ->
+            assert validateElementValue(flavor, version, type, value), "$flavor $version $type '$value' should be invalid"
+         }
+      }
+   }
+
+   // RM 1.0.2 Support IM, assumed types: the W designator can be combined with the others
+   void testDurationValues()
+   {
+      assertValues('DV_DURATION',
+         ['P1D', 'P2W', 'P1W2D', 'P2W14D', 'P12M51W14D', 'P1Y2W', 'P1WT1H', 'P1Y2M3DT4H5M6S', 'PT36H', 'PT0.5S', 'PT0,5S', '-P1D'],
+         ['P', 'PT', 'P1YT', 'P1DT', '1Y', 'P1.5Y2M', 'P1D2W', 'PT1S1H', 'two days'])
+   }
+
+   // RM 1.0.2 Iso8601_time.valid_iso8601_time: basic, extended and partial forms, optional timezone
+   void testTimeValues()
+   {
+      assertValues('DV_TIME',
+         ['10:30:00', '00:00:00', '23:59:59', '23:59:60', '10:30:00.123', '10:30:00,123',
+          '10:30:00Z', '10:30:00+02:00', '10:30:00-0300', '10:30:00+02',
+          '103000', '103000Z', '10:30', '1030', '10', '10:30Z'],
+         ['24:00:00', '240000', '25:00:00', '10:61:00', '10:30:61', '10:3', '10:30:0', '10:30:00+25:00', '10.5', 'noon'])
+   }
+
    void testValidation102InvalidAdmin()
    {
       //def uri = 'https://gist.githubusercontent.com/pieterbos/81651d2d7a5041a130ecb21b0a852e39/raw/2f31b9c7067bccf192256358da868ee8fbc7239a/OpenEHR%2520RM%2520json%2520schema,%2520with%2520default%2520instances%2520of%2520objects%2520addedcorrectly.json'
