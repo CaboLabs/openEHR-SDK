@@ -82,6 +82,87 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
       }
    }
 
+   // DV_DATE, DV_TIME and DV_DATE_TIME inherit accuracy from DV_ABSOLUTE_QUANTITY as DV_AMOUNT.
+   // RM 1.0.3 redefines it as DV_DURATION in DV_TEMPORAL.
+   private static final Map TEMPORAL_VALUES = [
+      DV_DATE:      '2020-01-15',
+      DV_TIME:      '10:30:00',
+      DV_DATE_TIME: '2020-01-15T10:30:00Z'
+   ]
+
+   private static final List AMOUNTS = [
+      [_type: 'DV_QUANTITY', magnitude: 2.0, units: 'd'],
+      [_type: 'DV_COUNT', magnitude: 2],
+      [_type: 'DV_PROPORTION', numerator: 1.0, denominator: 2.0, type: 0],
+      [_type: 'DV_DURATION', value: 'P2D']
+   ]
+
+   private Set<ValidationMessage> validateAccuracy(String flavor, String version, String type, Map accuracy)
+   {
+      def element = [
+         _type: 'ELEMENT',
+         name: [_type: 'DV_TEXT', value: 'element'],
+         archetype_node_id: 'at0001',
+         value: [_type: type, value: TEMPORAL_VALUES[type], accuracy: accuracy]
+      ]
+      def status = [
+         _type: 'EHR_STATUS',
+         uid: [_type: 'HIER_OBJECT_ID', value: '8c8a1d0e-4f6b-4b52-9a57-0c1e6f3b2a11'],
+         name: [_type: 'DV_TEXT', value: 'status'],
+         archetype_node_id: 'openEHR-EHR-EHR_STATUS.test.v1',
+         archetype_details: [
+            archetype_id: [value: 'openEHR-EHR-EHR_STATUS.test.v1'],
+            rm_version: version
+         ],
+         subject: [_type: 'PARTY_SELF'],
+         is_queryable: true,
+         is_modifiable: true,
+         other_details: [
+            _type: 'ITEM_TREE',
+            name: [_type: 'DV_TEXT', value: 'tree'],
+            archetype_node_id: 'at0002',
+            items: [element]
+         ]
+      ]
+      return new JsonInstanceValidation(flavor, version).validate(status)
+   }
+
+   void testTemporalAccuracyIsDvAmountIn102()
+   {
+      ['rm', 'api'].each { flavor ->
+         TEMPORAL_VALUES.keySet().each { type ->
+            AMOUNTS.each { accuracy ->
+               def errors = validateAccuracy(flavor, '1.0.2', type, accuracy)
+               assert !errors, "$flavor 1.0.2 $type with accuracy ${accuracy._type}: $errors"
+            }
+         }
+      }
+   }
+
+   void testTemporalAccuracyRejectsNonDvAmountIn102()
+   {
+      ['rm', 'api'].each { flavor ->
+         TEMPORAL_VALUES.keySet().each { type ->
+            assert validateAccuracy(flavor, '1.0.2', type, [_type: 'DV_TEXT', value: 'two days'])
+            assert validateAccuracy(flavor, '1.0.2', type, [_type: 'FOO', value: 'P2D'])
+            assert validateAccuracy(flavor, '1.0.2', type, [value: 'P2D'])
+         }
+      }
+   }
+
+   void testTemporalAccuracyIsDvDurationSince103()
+   {
+      ['rm', 'api'].each { flavor ->
+         ['1.0.3', '1.0.4', '1.1.0'].each { version ->
+            TEMPORAL_VALUES.keySet().each { type ->
+               def errors = validateAccuracy(flavor, version, type, AMOUNTS[3])
+               assert !errors, "$flavor $version $type with accuracy DV_DURATION: $errors"
+               assert validateAccuracy(flavor, version, type, AMOUNTS[0]), "$flavor $version $type accepted DV_QUANTITY"
+            }
+         }
+      }
+   }
+
    void testValidation102InvalidAdmin()
    {
       //def uri = 'https://gist.githubusercontent.com/pieterbos/81651d2d7a5041a130ecb21b0a852e39/raw/2f31b9c7067bccf192256358da868ee8fbc7239a/OpenEHR%2520RM%2520json%2520schema,%2520with%2520default%2520instances%2520of%2520objects%2520addedcorrectly.json'
