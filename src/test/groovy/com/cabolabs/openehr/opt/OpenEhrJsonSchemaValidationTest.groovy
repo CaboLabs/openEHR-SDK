@@ -199,6 +199,90 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
       }
    }
 
+   private static final List FLAVORS = ['rm', 'api']
+   private static final List VERSIONS = ['1.0.2', '1.0.3', '1.0.4', '1.1.0']
+
+   private Map ehrStatusWith(String version, Map otherDetails)
+   {
+      [
+         _type: 'EHR_STATUS',
+         uid: [_type: 'HIER_OBJECT_ID', value: '8c8a1d0e-4f6b-4b52-9a57-0c1e6f3b2a11'],
+         name: [_type: 'DV_TEXT', value: 'status'],
+         archetype_node_id: 'openEHR-EHR-EHR_STATUS.test.v1',
+         archetype_details: [
+            archetype_id: [value: 'openEHR-EHR-EHR_STATUS.test.v1'],
+            rm_version: version
+         ],
+         subject: [_type: 'PARTY_SELF'],
+         is_queryable: true,
+         is_modifiable: true,
+         other_details: otherDetails
+      ]
+   }
+
+   void testUnknownTypeAtTheRootIsRejected()
+   {
+      FLAVORS.each { flavor ->
+         VERSIONS.each { version ->
+            def errors = new JsonInstanceValidation(flavor, version).validate([_type: 'WHATEVER', q: 1])
+            assert errors.size() == 1 && errors.first().message.startsWith('$._type:'), "$flavor $version: $errors"
+         }
+      }
+   }
+
+   void testUnknownTypeInElementValueIsRejected()
+   {
+      FLAVORS.each { flavor ->
+         VERSIONS.each { version ->
+            def status = ehrStatusWith(version, [
+               _type: 'ITEM_TREE',
+               name: [_type: 'DV_TEXT', value: 'tree'],
+               archetype_node_id: 'at0002',
+               items: [[
+                  _type: 'ELEMENT',
+                  name: [_type: 'DV_TEXT', value: 'element'],
+                  archetype_node_id: 'at0001',
+                  value: [_type: 'FOO', x: 1]
+               ]]
+            ])
+            def errors = new JsonInstanceValidation(flavor, version).validate(status)
+            assert errors.any { it.message.startsWith('$.other_details.items[0].value._type:') }, "$flavor $version: $errors"
+         }
+      }
+   }
+
+   void testUnknownTypeInHistoryEventsIsRejected()
+   {
+      FLAVORS.each { flavor ->
+         VERSIONS.each { version ->
+            def history = [
+               _type: 'HISTORY',
+               name: [_type: 'DV_TEXT', value: 'history'],
+               archetype_node_id: 'at0001',
+               origin: [value: '2020-01-15T10:30:00Z'],
+               events: [[_type: 'FOO', x: 1]]
+            ]
+            def errors = new JsonInstanceValidation(flavor, version).validate(history)
+            assert errors.any { it.message.startsWith('$.events[0]._type:') }, "$flavor $version: $errors"
+         }
+      }
+   }
+
+   // root types are validated as themselves, not rejected as unknown
+   void testRootTypesAreDispatched()
+   {
+      def types = ['FOLDER', 'COMPOSITION', 'EHR_STATUS', 'PERSON', 'ORGANISATION', 'GROUP', 'AGENT', 'ROLE', 'PARTY_RELATIONSHIP']
+      FLAVORS.each { flavor ->
+         VERSIONS.each { version ->
+            types.each { type ->
+               def errors = new JsonInstanceValidation(flavor, version).validate([_type: type, not_an_attribute: 1])
+               assert !errors.any { it.message.startsWith('$._type:') }, "$flavor $version $type: $errors"
+               assert errors.any { it.message.contains('not_an_attribute') }, "$flavor $version $type: $errors"
+            }
+         }
+      }
+   }
+
    void testValidation102InvalidAdmin()
    {
       //def uri = 'https://gist.githubusercontent.com/pieterbos/81651d2d7a5041a130ecb21b0a852e39/raw/2f31b9c7067bccf192256358da868ee8fbc7239a/OpenEHR%2520RM%2520json%2520schema,%2520with%2520default%2520instances%2520of%2520objects%2520addedcorrectly.json'

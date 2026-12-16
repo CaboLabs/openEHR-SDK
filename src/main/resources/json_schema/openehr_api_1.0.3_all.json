@@ -5,11 +5,51 @@
         {
             "required": [
                 "_type"
-            ]
+            ],
+            "properties": {
+                "_type": {
+                    "type": "string",
+                    "enum": [
+                        "COMPOSITION",
+                        "OBSERVATION",
+                        "EVALUATION",
+                        "ACTIVITY",
+                        "ACTION",
+                        "SECTION",
+                        "INSTRUCTION",
+                        "INSTRUCTION_DETAILS",
+                        "ADMIN_ENTRY",
+                        "CLUSTER",
+                        "ELEMENT",
+                        "CAPABILITY",
+                        "PERSON",
+                        "ADDRESS",
+                        "ROLE",
+                        "ORGANISATION",
+                        "PARTY_IDENTITY",
+                        "HISTORY",
+                        "ITEM_TREE",
+                        "ITEM_TABLE",
+                        "ITEM_LIST",
+                        "ITEM_SINGLE",
+                        "CONTRIBUTION",
+                        "EHR",
+                        "EHR_STATUS",
+                        "ORIGINAL_VERSION",
+                        "IMPORTED_VERSION",
+                        "FOLDER",
+                        "AGENT",
+                        "GROUP",
+                        "PARTY_RELATIONSHIP"
+                    ]
+                }
+            }
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "COMPOSITION"
@@ -22,7 +62,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "OBSERVATION"
@@ -35,7 +77,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "EVALUATION"
@@ -48,7 +92,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ACTIVITY"
@@ -61,7 +107,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ACTION"
@@ -74,7 +122,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "SECTION"
@@ -87,7 +137,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "INSTRUCTION"
@@ -100,7 +152,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "INSTRUCTION_DETAILS"
@@ -113,7 +167,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ADMIN_ENTRY"
@@ -126,7 +182,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "CLUSTER"
@@ -139,7 +197,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ELEMENT"
@@ -152,7 +212,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "CAPABILITY"
@@ -165,7 +227,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "PERSON"
@@ -178,7 +242,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ADDRESS"
@@ -191,7 +257,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ROLE"
@@ -204,7 +272,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ORGANISATION"
@@ -217,7 +287,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "PARTY_IDENTITY"
@@ -230,7 +302,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "HISTORY"
@@ -243,7 +317,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ITEM_TREE"
@@ -256,7 +332,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ITEM_TABLE"
@@ -269,7 +347,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ITEM_LIST"
@@ -282,7 +362,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ITEM_SINGLE"
@@ -295,7 +377,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "CONTRIBUTION"
@@ -308,7 +392,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "EHR"
@@ -321,7 +407,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "EHR_STATUS"
@@ -334,7 +422,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "ORIGINAL_VERSION"
@@ -347,7 +437,9 @@
         },
         {
             "if": {
-                "required": ["_type"],
+                "required": [
+                    "_type"
+                ],
                 "properties": {
                     "_type": {
                         "const": "IMPORTED_VERSION"
@@ -356,6 +448,66 @@
             },
             "then": {
                 "$ref": "#/definitions/IMPORTED_VERSION"
+            }
+        },
+        {
+            "if": {
+                "required": [
+                    "_type"
+                ],
+                "properties": {
+                    "_type": {
+                        "const": "FOLDER"
+                    }
+                }
+            },
+            "then": {
+                "$ref": "#/definitions/FOLDER"
+            }
+        },
+        {
+            "if": {
+                "required": [
+                    "_type"
+                ],
+                "properties": {
+                    "_type": {
+                        "const": "AGENT"
+                    }
+                }
+            },
+            "then": {
+                "$ref": "#/definitions/AGENT"
+            }
+        },
+        {
+            "if": {
+                "required": [
+                    "_type"
+                ],
+                "properties": {
+                    "_type": {
+                        "const": "GROUP"
+                    }
+                }
+            },
+            "then": {
+                "$ref": "#/definitions/GROUP"
+            }
+        },
+        {
+            "if": {
+                "required": [
+                    "_type"
+                ],
+                "properties": {
+                    "_type": {
+                        "const": "PARTY_RELATIONSHIP"
+                    }
+                }
+            },
+            "then": {
+                "$ref": "#/definitions/PARTY_RELATIONSHIP"
             }
         }
     ],
@@ -7552,7 +7704,16 @@
                             {
                                 "required": [
                                     "_type"
-                                ]
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "ORIGINAL_VERSION",
+                                            "IMPORTED_VERSION"
+                                        ]
+                                    }
+                                }
                             },
                             {
                                 "if": {
@@ -8167,7 +8328,35 @@
                         {
                             "required": [
                                 "_type"
-                            ]
+                            ],
+                            "properties": {
+                                "_type": {
+                                    "type": "string",
+                                    "enum": [
+                                        "DV_GENERAL_TIME_SPECIFICATION",
+                                        "DV_PERIODIC_TIME_SPECIFICATION",
+                                        "DV_ORDINAL",
+                                        "DV_COUNT",
+                                        "DV_DURATION",
+                                        "DV_PROPORTION",
+                                        "DV_QUANTITY",
+                                        "DV_TIME",
+                                        "DV_DATE_TIME",
+                                        "DV_DATE",
+                                        "DV_PARAGRAPH",
+                                        "DV_STATE",
+                                        "DV_INTERVAL",
+                                        "DV_PARSABLE",
+                                        "DV_MULTIMEDIA",
+                                        "DV_IDENTIFIER",
+                                        "DV_BOOLEAN",
+                                        "DV_URI",
+                                        "DV_EHR_URI",
+                                        "DV_TEXT",
+                                        "DV_CODED_TEXT"
+                                    ]
+                                }
+                            }
                         },
                         {
                             "if": {
@@ -9013,7 +9202,16 @@
                             {
                                 "required": [
                                     "_type"
-                                ]
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "POINT_EVENT",
+                                            "INTERVAL_EVENT"
+                                        ]
+                                    }
+                                }
                             },
                             {
                                 "if": {
@@ -11494,7 +11692,55 @@
                         {
                             "required": [
                                 "_type"
-                            ]
+                            ],
+                            "properties": {
+                                "_type": {
+                                    "type": "string",
+                                    "enum": [
+                                        "PARTY_IDENTITY",
+                                        "EXTRACT_CHAPTER",
+                                        "EXTRACT_ENTITY_CHAPTER",
+                                        "CAPABILITY",
+                                        "CLUSTER",
+                                        "ELEMENT",
+                                        "EXTRACT_REQUEST",
+                                        "ROLE",
+                                        "PERSON",
+                                        "AGENT",
+                                        "GROUP",
+                                        "ORGANISATION",
+                                        "INSTRUCTION",
+                                        "EVALUATION",
+                                        "OBSERVATION",
+                                        "ACTION",
+                                        "ADMIN_ENTRY",
+                                        "GENERIC_ENTRY",
+                                        "SECTION",
+                                        "EXTRACT_ACTION_REQUEST",
+                                        "HISTORY",
+                                        "ITEM_SINGLE",
+                                        "ITEM_TREE",
+                                        "ITEM_LIST",
+                                        "ITEM_TABLE",
+                                        "CONTACT",
+                                        "POINT_EVENT",
+                                        "INTERVAL_EVENT",
+                                        "EXTRACT_FOLDER",
+                                        "GENERIC_CONTENT_ITEM",
+                                        "OPENEHR_CONTENT_ITEM",
+                                        "FOLDER",
+                                        "EXTRACT",
+                                        "ADDRESS",
+                                        "PARTY_RELATIONSHIP",
+                                        "EHR_ACCESS",
+                                        "SYNC_EXTRACT",
+                                        "SYNC_EXTRACT_REQUEST",
+                                        "COMPOSITION",
+                                        "EHR_STATUS",
+                                        "ACTIVITY"
+                                    ]
+                                }
+                            }
                         },
                         {
                             "if": {
@@ -14371,7 +14617,21 @@
                 },
                 "item": {
                     "allOf": [
-                        {},
+                        {
+                            "properties": {
+                                "_type": {
+                                    "type": "string",
+                                    "enum": [
+                                        "X_VERSIONED_PARTY",
+                                        "X_VERSIONED_COMPOSITION",
+                                        "X_VERSIONED_FOLDER",
+                                        "X_VERSIONED_EHR_ACCESS",
+                                        "X_VERSIONED_EHR_STATUS",
+                                        "X_VERSIONED_OBJECT"
+                                    ]
+                                }
+                            }
+                        },
                         {
                             "if": {
                                 "properties": {
