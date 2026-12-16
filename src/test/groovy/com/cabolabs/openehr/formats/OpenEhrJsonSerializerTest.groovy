@@ -164,6 +164,113 @@ class OpenEhrJsonSerializerTest extends GroovyTestCase {
       assert slurper.parseText(pretty) == slurper.parseText(compact)
    }
 
+   // AUDIT_DETAILS has a subtype, ATTESTATION, so the actual type must be stated where it is the declared type
+   private Map auditAttributes()
+   {
+      [
+         system_id: 'test',
+         time_committed: new DvDateTime(value: '2015-01-20T19:30:22Z'),
+         change_type: new DvCodedText(
+            value: 'creation',
+            defining_code: new CodePhrase(
+               codeString: '249',
+               terminologyId: new TerminologyId(value: 'openehr')
+            )
+         ),
+         committer: new PartyIdentified(name: 'Dr. House')
+      ]
+   }
+
+   private AuditDetails auditDetails()
+   {
+      new AuditDetails(auditAttributes())
+   }
+
+   private com.cabolabs.openehr.rm_1_0_2.common.generic.Attestation attestation()
+   {
+      new com.cabolabs.openehr.rm_1_0_2.common.generic.Attestation(auditAttributes() + [
+         proof: 'abc123',
+         items: [new com.cabolabs.openehr.rm_1_0_2.data_types.uri.DvEhrUri(value: 'ehr://123/456')] as Set,
+         reason: new DvText(value: 'signed'),
+         is_pending: false
+      ])
+   }
+
+   private void assertAttestation(Map json)
+   {
+      assert json._type == 'ATTESTATION'
+      assert json.system_id == 'test'
+      assert json.proof == 'abc123'
+      assert json.items*.value == ['ehr://123/456']
+      assert json.reason == [_type: 'DV_TEXT', value: 'signed']
+      assert json.is_pending == false
+   }
+
+   private Map serializedVersion(AuditDetails audit)
+   {
+      def version = new OriginalVersion(
+         uid: new ObjectVersionId(value: '9624982a-9f42-41a5-9318-ae13d5f5031f::5530f100-71c2-43f4-a5f8-34735f94581c::1'),
+         contribution: new ObjectRef(
+            namespace: 'ehr',
+            type: 'CONTRIBUTION',
+            id: new HierObjectId(value: '7d44b88c-4199-4bad-97dc-d78268e01398')
+         ),
+         commit_audit: audit,
+         lifecycle_state: auditAttributes().change_type,
+         data: spanishEhrStatus()
+      )
+      new JsonSlurper().parseText(new OpenEhrJsonSerializer().serialize(version))
+   }
+
+   private Map serializedContribution(AuditDetails audit)
+   {
+      def c = new Contribution(
+         uid: new HierObjectId(value: '7d44b88c-4199-4bad-97dc-d78268e01398'),
+         versions: [
+            new ObjectRef(
+               namespace: 'ehr',
+               type: 'ORIGINAL_VERSION',
+               id: new HierObjectId(value: '9624982a-9f42-41a5-9318-ae13d5f5031f')
+            )
+         ],
+         audit: audit
+      )
+      new JsonSlurper().parseText(new OpenEhrJsonSerializer().serialize(c))
+   }
+
+   void testCommitAuditSerializesAuditDetailsType()
+   {
+      assert serializedVersion(auditDetails()).commit_audit._type == 'AUDIT_DETAILS'
+   }
+
+   void testCommitAuditSerializesAttestation()
+   {
+      assertAttestation(serializedVersion(attestation()).commit_audit)
+   }
+
+   void testContributionAuditSerializesAuditDetailsType()
+   {
+      assert serializedContribution(auditDetails()).audit._type == 'AUDIT_DETAILS'
+   }
+
+   void testContributionAuditSerializesAttestation()
+   {
+      assertAttestation(serializedContribution(attestation()).audit)
+   }
+
+   void testContributionDtoAuditSerializesType()
+   {
+      [(auditDetails()): 'AUDIT_DETAILS', (attestation()): 'ATTESTATION'].each { audit, type ->
+         def dto = new ContributionDto(
+            uid: new HierObjectId(value: '7d44b88c-4199-4bad-97dc-d78268e01398'),
+            versions: [],
+            audit: audit
+         )
+         def json = new JsonSlurper().parseText(new OpenEhrJsonSerializer().serialize(dto))
+         assert json.audit._type == type
+      }
+   }
+
    void testContributionSerialize()
    {
       def c = new Contribution(
