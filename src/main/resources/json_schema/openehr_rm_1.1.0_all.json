@@ -9,6 +9,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "COMPOSITION"
@@ -21,6 +22,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "OBSERVATION"
@@ -33,6 +35,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "EVALUATION"
@@ -45,6 +48,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ACTIVITY"
@@ -57,6 +61,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ACTION"
@@ -69,6 +74,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "SECTION"
@@ -81,6 +87,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "INSTRUCTION"
@@ -93,6 +100,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "INSTRUCTION_DETAILS"
@@ -105,6 +113,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ADMIN_ENTRY"
@@ -117,6 +126,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "CLUSTER"
@@ -129,6 +139,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ELEMENT"
@@ -141,6 +152,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "PERSON"
@@ -153,6 +165,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ROLE"
@@ -165,6 +178,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ORGANISATION"
@@ -177,6 +191,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "AGENT"
@@ -189,6 +204,7 @@
         },
         {
             "if": {
+               "required": ["_type"],
                "properties": {
                   "_type": {
                         "const": "GROUP"
@@ -201,6 +217,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "HISTORY"
@@ -213,6 +230,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ITEM_TREE"
@@ -225,6 +243,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ITEM_TABLE"
@@ -237,6 +256,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ITEM_LIST"
@@ -249,6 +269,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ITEM_SINGLE"
@@ -261,6 +282,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "CONTRIBUTION"
@@ -273,6 +295,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "EHR"
@@ -285,6 +308,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "EHR_STATUS"
@@ -297,6 +321,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "ORIGINAL_VERSION"
@@ -309,6 +334,7 @@
         },
         {
             "if": {
+                "required": ["_type"],
                 "properties": {
                     "_type": {
                         "const": "IMPORTED_VERSION"
@@ -454,6 +480,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -466,6 +493,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -478,6 +506,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -1092,6 +1121,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -1104,6 +1134,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -1209,6 +1240,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -1221,6 +1253,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -1233,6 +1266,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -1245,6 +1279,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -1533,6 +1568,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -1545,6 +1581,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -1650,6 +1687,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "CLUSTER"
@@ -1662,6 +1700,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "ELEMENT"
@@ -1753,6 +1792,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -1765,6 +1805,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -1871,6 +1912,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "EXTRACT_FOLDER"
@@ -1883,6 +1925,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "GENERIC_CONTENT_ITEM"
@@ -1895,6 +1938,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "OPENEHR_CONTENT_ITEM"
@@ -1944,6 +1988,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -1956,6 +2001,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -2066,6 +2112,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -2078,6 +2125,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -2090,6 +2138,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -2121,6 +2170,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -2133,6 +2183,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -2145,6 +2196,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -2272,6 +2324,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -2284,6 +2337,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -2296,6 +2350,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -2308,6 +2363,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -2511,6 +2567,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -2523,6 +2580,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -2629,6 +2687,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "EXTRACT_FOLDER"
@@ -2641,6 +2700,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "GENERIC_CONTENT_ITEM"
@@ -2653,6 +2713,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "OPENEHR_CONTENT_ITEM"
@@ -2701,6 +2762,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -2713,6 +2775,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -2818,6 +2881,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -2830,6 +2894,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -2842,6 +2907,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -2854,6 +2920,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -3062,6 +3129,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -3074,6 +3142,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -3184,6 +3253,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -3196,6 +3266,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -3208,6 +3279,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -3239,6 +3311,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -3251,6 +3324,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -3263,6 +3337,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -3390,6 +3465,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -3402,6 +3478,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -3414,6 +3491,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -3426,6 +3504,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -3547,6 +3626,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -3559,6 +3639,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -3571,6 +3652,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -3583,6 +3665,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -3628,6 +3711,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -3640,6 +3724,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -3745,6 +3830,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -3757,6 +3843,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -3769,6 +3856,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -3781,6 +3869,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -4087,6 +4176,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -4099,6 +4189,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -4111,6 +4202,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -4149,6 +4241,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -4161,6 +4254,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -4173,6 +4267,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -4185,6 +4280,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -4515,6 +4611,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -4527,6 +4624,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -4635,6 +4733,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -4647,6 +4746,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -4659,6 +4759,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -4671,6 +4772,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -4703,6 +4805,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -4715,6 +4818,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -4727,6 +4831,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -4739,6 +4844,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -4811,6 +4917,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -4823,6 +4930,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -4835,6 +4943,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -4847,6 +4956,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -5082,6 +5192,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_PARSABLE"
@@ -5094,6 +5205,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_MULTIMEDIA"
@@ -5222,6 +5334,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -5234,6 +5347,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -5246,6 +5360,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -5258,6 +5373,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -5303,6 +5419,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -5315,6 +5432,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -5748,6 +5866,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -5760,6 +5879,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -5932,6 +6052,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -5944,6 +6065,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -6049,6 +6171,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -6061,6 +6184,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -6073,6 +6197,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -6085,6 +6210,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -6173,6 +6299,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -6185,6 +6312,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -6290,6 +6418,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -6302,6 +6431,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -6314,6 +6444,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -6326,6 +6457,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -6468,6 +6600,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -6480,6 +6613,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -6492,6 +6626,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -6579,6 +6714,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "SYNC_EXTRACT"
@@ -6591,6 +6727,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "SYNC_EXTRACT_REQUEST"
@@ -6641,6 +6778,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -6653,6 +6791,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -6758,6 +6897,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -6770,6 +6910,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -6782,6 +6923,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -6794,6 +6936,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -7445,6 +7588,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "ORIGINAL_VERSION"
@@ -7457,6 +7601,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "IMPORTED_VERSION"
@@ -7745,6 +7890,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -7757,6 +7903,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -7862,6 +8009,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "CLUSTER"
@@ -7874,6 +8022,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "ELEMENT"
@@ -7919,6 +8068,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -7931,6 +8081,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -8028,6 +8179,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_GENERAL_TIME_SPECIFICATION"
@@ -8040,6 +8192,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_PERIODIC_TIME_SPECIFICATION"
@@ -8052,6 +8205,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_ORDINAL"
@@ -8064,6 +8218,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_SCALE"
@@ -8076,6 +8231,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_COUNT"
@@ -8088,6 +8244,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_DURATION"
@@ -8100,6 +8257,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_PROPORTION"
@@ -8112,6 +8270,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_QUANTITY"
@@ -8124,6 +8283,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_TIME"
@@ -8136,6 +8296,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_DATE_TIME"
@@ -8148,6 +8309,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_DATE"
@@ -8160,6 +8322,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_PARAGRAPH"
@@ -8172,6 +8335,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_STATE"
@@ -8184,6 +8348,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_INTERVAL"
@@ -8196,6 +8361,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_PARSABLE"
@@ -8208,6 +8374,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_MULTIMEDIA"
@@ -8220,6 +8387,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_IDENTIFIER"
@@ -8232,6 +8400,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_BOOLEAN"
@@ -8244,6 +8413,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_URI"
@@ -8256,6 +8426,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_EHR_URI"
@@ -8268,6 +8439,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_TEXT"
@@ -8280,6 +8452,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "DV_CODED_TEXT"
@@ -8410,6 +8583,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -8422,6 +8596,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -8434,6 +8609,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -8446,6 +8622,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -8561,6 +8738,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -8573,6 +8751,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -8713,6 +8892,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -8725,6 +8905,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -8839,6 +9020,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -8851,6 +9033,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -8863,6 +9046,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -8875,6 +9059,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -8898,6 +9083,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "POINT_EVENT"
@@ -8910,6 +9096,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "INTERVAL_EVENT"
@@ -8973,6 +9160,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -8985,6 +9173,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -9149,6 +9338,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -9161,6 +9351,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -9356,6 +9547,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -9368,6 +9560,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -9478,6 +9671,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -9490,6 +9684,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -9502,6 +9697,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -9533,6 +9729,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -9545,6 +9742,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -9557,6 +9755,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -9684,6 +9883,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -9696,6 +9896,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -9708,6 +9909,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -9720,6 +9922,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -10213,6 +10416,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -10225,6 +10429,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -10237,6 +10442,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -10282,6 +10488,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -10294,6 +10501,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -10498,6 +10706,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -10510,6 +10719,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -10522,6 +10732,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -10534,6 +10745,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -10581,6 +10793,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -10593,6 +10806,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -10855,6 +11069,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -10867,6 +11082,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -10972,6 +11188,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -10984,6 +11201,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -10996,6 +11214,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -11008,6 +11227,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -11259,6 +11479,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -11271,6 +11492,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -11374,6 +11596,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTITY"
@@ -11386,6 +11609,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "EXTRACT_CHAPTER"
@@ -11398,6 +11622,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "EXTRACT_ENTITY_CHAPTER"
@@ -11410,6 +11635,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "CAPABILITY"
@@ -11422,6 +11648,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "CLUSTER"
@@ -11434,6 +11661,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ELEMENT"
@@ -11446,6 +11674,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "EXTRACT_REQUEST"
@@ -11458,6 +11687,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ROLE"
@@ -11470,6 +11700,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PERSON"
@@ -11482,6 +11713,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "AGENT"
@@ -11494,6 +11726,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "GROUP"
@@ -11506,6 +11739,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ORGANISATION"
@@ -11518,6 +11752,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "INSTRUCTION"
@@ -11530,6 +11765,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "EVALUATION"
@@ -11542,6 +11778,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBSERVATION"
@@ -11554,6 +11791,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ACTION"
@@ -11566,6 +11804,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ADMIN_ENTRY"
@@ -11578,6 +11817,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "GENERIC_ENTRY"
@@ -11590,6 +11830,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "SECTION"
@@ -11602,6 +11843,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "EXTRACT_ACTION_REQUEST"
@@ -11614,6 +11856,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HISTORY"
@@ -11626,6 +11869,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -11638,6 +11882,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -11650,6 +11895,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -11662,6 +11908,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -11674,6 +11921,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "CONTACT"
@@ -11686,6 +11934,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "POINT_EVENT"
@@ -11698,6 +11947,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "INTERVAL_EVENT"
@@ -11710,6 +11960,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "EXTRACT_FOLDER"
@@ -11722,6 +11973,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "GENERIC_CONTENT_ITEM"
@@ -11734,6 +11986,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OPENEHR_CONTENT_ITEM"
@@ -11746,6 +11999,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "FOLDER"
@@ -11758,6 +12012,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "EXTRACT"
@@ -11770,6 +12025,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ADDRESS"
@@ -11782,6 +12038,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATIONSHIP"
@@ -11794,6 +12051,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "EHR_ACCESS"
@@ -11806,6 +12064,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "SYNC_EXTRACT"
@@ -11818,6 +12077,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "SYNC_EXTRACT_REQUEST"
@@ -11830,6 +12090,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "COMPOSITION"
@@ -11842,6 +12103,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "EHR_STATUS"
@@ -11854,6 +12116,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ACTIVITY"
@@ -11949,6 +12212,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -11961,6 +12225,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -12088,6 +12353,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -12100,6 +12366,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -12208,6 +12475,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -12220,6 +12488,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -12232,6 +12501,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -12244,6 +12514,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -12276,6 +12547,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -12288,6 +12560,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -12300,6 +12573,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -12312,6 +12586,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -12436,6 +12711,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -12448,6 +12724,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -12460,6 +12737,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -12577,6 +12855,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -12589,6 +12868,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -12694,6 +12974,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -12706,6 +12987,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -12718,6 +13000,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -12730,6 +13013,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -12912,6 +13196,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -12924,6 +13209,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -12995,6 +13281,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -13007,6 +13294,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -13118,6 +13406,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -13130,6 +13419,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -13142,6 +13432,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -13154,6 +13445,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -13212,6 +13504,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -13224,6 +13517,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -13435,6 +13729,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "TERMINOLOGY_ID"
@@ -13447,6 +13742,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "GENERIC_ID"
@@ -13459,6 +13755,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -13471,6 +13768,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -13483,6 +13781,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ARCHETYPE_ID"
@@ -13495,6 +13794,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "TEMPLATE_ID"
@@ -13565,6 +13865,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -13577,6 +13878,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -13687,6 +13989,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -13699,6 +14002,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -13711,6 +14015,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -13742,6 +14047,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -13754,6 +14060,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -13766,6 +14073,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -13893,6 +14201,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -13905,6 +14214,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -13917,6 +14227,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -13929,6 +14240,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -13999,6 +14311,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -14011,6 +14324,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -14250,6 +14564,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -14262,6 +14577,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -14375,6 +14691,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -14387,6 +14704,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -14399,6 +14717,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -14439,6 +14758,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "INSTRUCTION"
@@ -14451,6 +14771,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "EVALUATION"
@@ -14463,6 +14784,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "OBSERVATION"
@@ -14475,6 +14797,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "ACTION"
@@ -14487,6 +14810,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "ADMIN_ENTRY"
@@ -14499,6 +14823,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "GENERIC_ENTRY"
@@ -14511,6 +14836,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "SECTION"
@@ -14561,6 +14887,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -14573,6 +14900,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -14687,6 +15015,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -14699,6 +15028,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -14711,6 +15041,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -14723,6 +15054,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -14930,6 +15262,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "TERMINOLOGY_ID"
@@ -14942,6 +15275,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "GENERIC_ID"
@@ -14954,6 +15288,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -14966,6 +15301,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -14978,6 +15314,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ARCHETYPE_ID"
@@ -14990,6 +15327,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "TEMPLATE_ID"
@@ -15045,6 +15383,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "TERMINOLOGY_ID"
@@ -15057,6 +15396,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "GENERIC_ID"
@@ -15069,6 +15409,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -15081,6 +15422,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -15093,6 +15435,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ARCHETYPE_ID"
@@ -15105,6 +15448,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "TEMPLATE_ID"
@@ -15156,6 +15500,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -15168,6 +15513,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -15551,6 +15897,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -15563,6 +15910,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -15673,6 +16021,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -15685,6 +16034,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -15697,6 +16047,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -15728,6 +16079,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_SELF"
@@ -15740,6 +16092,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_IDENTIFIED"
@@ -15752,6 +16105,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "PARTY_RELATED"
@@ -15879,6 +16233,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -15891,6 +16246,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -15903,6 +16259,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -15915,6 +16272,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -16039,6 +16397,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -16051,6 +16410,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -16063,6 +16423,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -16075,6 +16436,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"
@@ -16126,6 +16488,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -16138,6 +16501,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -16244,6 +16608,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "EXTRACT_FOLDER"
@@ -16256,6 +16621,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "GENERIC_CONTENT_ITEM"
@@ -16268,6 +16634,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "OPENEHR_CONTENT_ITEM"
@@ -16332,6 +16699,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -16344,6 +16712,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -16454,6 +16823,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "INSTRUCTION"
@@ -16466,6 +16836,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "EVALUATION"
@@ -16478,6 +16849,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "OBSERVATION"
@@ -16490,6 +16862,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "ACTION"
@@ -16502,6 +16875,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "ADMIN_ENTRY"
@@ -16514,6 +16888,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "GENERIC_ENTRY"
@@ -16526,6 +16901,7 @@
                             },
                             {
                                 "if": {
+                                    "required": ["_type"],
                                     "properties": {
                                         "_type": {
                                             "const": "SECTION"
@@ -16574,6 +16950,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "OBJECT_VERSION_ID"
@@ -16586,6 +16963,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "HIER_OBJECT_ID"
@@ -16691,6 +17069,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_SINGLE"
@@ -16703,6 +17082,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TREE"
@@ -16715,6 +17095,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_LIST"
@@ -16727,6 +17108,7 @@
                         },
                         {
                             "if": {
+                                "required": ["_type"],
                                 "properties": {
                                     "_type": {
                                         "const": "ITEM_TABLE"

@@ -163,6 +163,42 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
       }
    }
 
+   // When a required _type is missing, that is the only error: the object must not be
+   // validated against every type it could have been.
+   void testMissingRequiredTypeReportsOnlyTheMissingType()
+   {
+      ['rm', 'api'].each { flavor ->
+         ['1.0.2', '1.0.3', '1.0.4', '1.1.0'].each { version ->
+            def status = [
+               _type: 'EHR_STATUS',
+               uid: [value: 'zz'],
+               name: [_type: 'DV_TEXT', value: 'status'],
+               archetype_node_id: 'openEHR-EHR-EHR_STATUS.test.v1',
+               archetype_details: [
+                  archetype_id: [value: 'openEHR-EHR-EHR_STATUS.test.v1'],
+                  rm_version: version
+               ],
+               subject: [_type: 'PARTY_SELF'],
+               is_queryable: true,
+               is_modifiable: true
+            ]
+
+            def errors = new JsonInstanceValidation(flavor, version).validate(status)
+            assert errors*.message == ['$.uid._type: is missing but it is required'], "$flavor $version: $errors"
+         }
+      }
+   }
+
+   void testMissingTypeAtTheRootReportsOnlyTheMissingType()
+   {
+      ['rm', 'api'].each { flavor ->
+         ['1.0.2', '1.0.3', '1.0.4', '1.1.0'].each { version ->
+            def errors = new JsonInstanceValidation(flavor, version).validate([foo: 'bar'])
+            assert errors*.message == ['$._type: is missing but it is required'], "$flavor $version: $errors"
+         }
+      }
+   }
+
    void testValidation102InvalidAdmin()
    {
       //def uri = 'https://gist.githubusercontent.com/pieterbos/81651d2d7a5041a130ecb21b0a852e39/raw/2f31b9c7067bccf192256358da868ee8fbc7239a/OpenEHR%2520RM%2520json%2520schema,%2520with%2520default%2520instances%2520of%2520objects%2520addedcorrectly.json'
