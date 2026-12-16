@@ -474,7 +474,7 @@ class OpenEhrJsonSerializer {
          out.versions << this.serializeObjectRef(version)
       }
 
-      out.audit = this.serializeAuditDetails(c.audit)
+      out.audit = this.serializePolymorphicAudit(c.audit)
 
       if (c.uid)
       {
@@ -498,7 +498,7 @@ class OpenEhrJsonSerializer {
          out.versions << this."$method"(version)
       }
 
-      out.audit = this.serializeAuditDetails(c.audit)
+      out.audit = this.serializePolymorphicAudit(c.audit)
 
       if (c.uid)
       {
@@ -521,7 +521,7 @@ class OpenEhrJsonSerializer {
          out.contribution = this.serializeObjectRef(o.contribution)
       }
 
-      out.commit_audit = this.serializeAuditDetails(o.commit_audit)
+      out.commit_audit = this.serializePolymorphicAudit(o.commit_audit)
 
       if (o.signature)
       {
@@ -923,6 +923,13 @@ class OpenEhrJsonSerializer {
       return out
    }
 
+   // AUDIT_DETAILS has a subtype (ATTESTATION), so the actual type is serialized
+   private Map serializePolymorphicAudit(AuditDetails a)
+   {
+      String method = this.method(a)
+      return [_type: this.openEhrType(a)] + this."$method"(a)
+   }
+
    private Map serializeAuditDetails(AuditDetails a)
    {
       Map out = [:]
@@ -961,7 +968,11 @@ class OpenEhrJsonSerializer {
 
       out.time_committed = this.serializeDvDateTime(a.time_committed)
 
-      out.change_type = this.serializeDvCodedText(a.change_type)
+      // change type could be empty for the contribution
+      if (a.change_type)
+      {
+         out.change_type = this.serializeDvCodedText(a.change_type)
+      }
 
       if (a.description)
       {
@@ -970,7 +981,28 @@ class OpenEhrJsonSerializer {
       }
 
       // Attestation fields
-      // TODO:
+      if (a.attested_view)
+      {
+         out.attested_view = this.serializeDvMultimedia(a.attested_view)
+      }
+
+      if (a.proof)
+      {
+         out.proof = a.proof
+      }
+
+      if (a.items)
+      {
+         out.items = a.items.collect { this.serializeDvEhrUri(it) }
+      }
+
+      if (a.reason)
+      {
+         method = this.method(a.reason)
+         out.reason = [_type: this.openEhrType(a.reason)] + this."$method"(a.reason)
+      }
+
+      out.is_pending = a.is_pending
 
       return out
    }
