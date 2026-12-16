@@ -751,7 +751,84 @@
                     "type": "string"
                 },
                 "accuracy": {
-                    "$ref": "#/definitions/DV_DURATION"
+                    "allOf": [
+                        {
+                            "required": [
+                                "_type"
+                            ],
+                            "properties": {
+                                "_type": {
+                                    "type": "string",
+                                    "enum": [
+                                        "DV_QUANTITY",
+                                        "DV_COUNT",
+                                        "DV_PROPORTION",
+                                        "DV_DURATION"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_QUANTITY"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_QUANTITY"
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_COUNT"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_COUNT"
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_PROPORTION"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_PROPORTION"
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_DURATION"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_DURATION"
+                            }
+                        }
+                    ]
                 },
                 "value": {
                     "type": "string",
@@ -1279,7 +1356,84 @@
                     "type": "string"
                 },
                 "accuracy": {
-                    "$ref": "#/definitions/DV_DURATION"
+                    "allOf": [
+                        {
+                            "required": [
+                                "_type"
+                            ],
+                            "properties": {
+                                "_type": {
+                                    "type": "string",
+                                    "enum": [
+                                        "DV_QUANTITY",
+                                        "DV_COUNT",
+                                        "DV_PROPORTION",
+                                        "DV_DURATION"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_QUANTITY"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_QUANTITY"
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_COUNT"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_COUNT"
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_PROPORTION"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_PROPORTION"
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_DURATION"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_DURATION"
+                            }
+                        }
+                    ]
                 },
                 "value": {
                     "type": "string",
@@ -8461,7 +8615,84 @@
                     "type": "string"
                 },
                 "accuracy": {
-                    "$ref": "#/definitions/DV_DURATION"
+                    "allOf": [
+                        {
+                            "required": [
+                                "_type"
+                            ],
+                            "properties": {
+                                "_type": {
+                                    "type": "string",
+                                    "enum": [
+                                        "DV_QUANTITY",
+                                        "DV_COUNT",
+                                        "DV_PROPORTION",
+                                        "DV_DURATION"
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_QUANTITY"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_QUANTITY"
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_COUNT"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_COUNT"
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_PROPORTION"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_PROPORTION"
+                            }
+                        },
+                        {
+                            "if": {
+                                "required": [
+                                    "_type"
+                                ],
+                                "properties": {
+                                    "_type": {
+                                        "const": "DV_DURATION"
+                                    }
+                                }
+                            },
+                            "then": {
+                                "$ref": "#/definitions/DV_DURATION"
+                            }
+                        }
+                    ]
                 },
                 "value": {
                     "type": "string",
