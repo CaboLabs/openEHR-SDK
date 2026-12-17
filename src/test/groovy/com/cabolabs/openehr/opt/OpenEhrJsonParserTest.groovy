@@ -303,16 +303,16 @@ class OpenEhrJsonParserTest extends GroovyTestCase {
       // https://javadoc.io/doc/com.networknt/json-schema-validator/1.0.51/com/networknt/schema/ValidationMessage.html
       def errors = parser.getJsonValidationErrors()
 
-      def err_ehr_access = errors.find{ it.message == "\$.ehr_access: is missing but it is required" }
+      def err_ehr_access = errors.find{ it.keyword == 'required' && it.arguments == ['ehr_access'] && it.instanceLocation.toString() == '' }
 
       assert err_ehr_access
-      assert err_ehr_access.type == "required"
+      assert err_ehr_access.keyword == "required"
 
 
-      def err_ehr_status = errors.find{ it.message == "\$.ehr_status: is missing but it is required" }
+      def err_ehr_status = errors.find{ it.keyword == 'required' && it.arguments == ['ehr_status'] && it.instanceLocation.toString() == '' }
 
       assert err_ehr_status
-      assert err_ehr_status.type == "required"
+      assert err_ehr_status.keyword == "required"
    }
 
 
@@ -412,10 +412,10 @@ class OpenEhrJsonParserTest extends GroovyTestCase {
       // https://javadoc.io/doc/com.networknt/json-schema-validator/1.0.51/com/networknt/schema/ValidationMessage.html
       def errors = parser.getJsonValidationErrors()
 
-      def err_name = errors.find{ it.message == "\$.name: is missing but it is required" }
+      def err_name = errors.find{ it.keyword == 'required' && it.arguments == ['name'] && it.instanceLocation.toString() == '' }
 
       assert err_name
-      assert err_name.type == "required"
+      assert err_name.keyword == "required"
 
       // TODO
       //[$.name: is missing but it is required, $.is_queryable: is missing but it is required, $.is_modifiable: is missing but it is required]
@@ -1098,7 +1098,7 @@ class OpenEhrJsonParserTest extends GroovyTestCase {
       //ObjectMapper mapper = new ObjectMapper()
       //InputStream ins = Thread.currentThread().getContextClassLoader().getResourceAsStream(path)
       //JsonNode json = mapper.readTree(ins)
-      Set<ValidationMessage> errors = jsonValidator.validate(json)
+      List<com.networknt.schema.Error> errors = jsonValidator.validate(json)
 
       assert errors.size() == 0
 

@@ -213,9 +213,9 @@ class ValidationFlowTest extends GroovyTestCase {
 
       assert errors.size() == 2
 
-      assert errors.find { it.arguments == ['time_created'] }.message == '$.time_created: is missing but it is required'
+      assert errors.find { it.arguments == ['time_created'] }.instanceLocation.toString() == ''
 
-      assert errors.find { it.path == '$.ehr_id.value' }.message == '$.ehr_id.value: integer found, string expected'
+      assert errors.find { it.instanceLocation.toString() == '/ehr_id/value' }.keyword == 'type'
 
       assert !ehr
 
@@ -265,9 +265,9 @@ class ValidationFlowTest extends GroovyTestCase {
 
       assert errors.size() == 2
 
-      assert errors.find { it.arguments == ['time_created'] }.message == '$.time_created: is missing but it is required'
+      assert errors.find { it.arguments == ['time_created'] }.instanceLocation.toString() == ''
 
-      assert errors.find { it.arguments == ['subject'] }.message == '$.ehr_status.subject: is missing but it is required'
+      assert errors.find { it.arguments == ['subject'] }.instanceLocation.toString() == '/ehr_status'
 
       assert !ehr
    }

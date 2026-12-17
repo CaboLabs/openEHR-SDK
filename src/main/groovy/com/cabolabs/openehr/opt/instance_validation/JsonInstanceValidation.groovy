@@ -1,6 +1,8 @@
 package com.cabolabs.openehr.opt.instance_validation
 
-import com.networknt.schema.*
+import com.networknt.schema.Schema
+import com.networknt.schema.SchemaRegistry
+import com.networknt.schema.SpecificationVersion
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 
@@ -53,9 +55,10 @@ class JsonInstanceValidation {
       this.flavor = flavor
       this.rm_version = rm_version
 
-      JsonSchemaFactory factory = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V7)
+      // the openEHR JSON schemas are draft-07
+      SchemaRegistry registry = SchemaRegistry.withDefaultDialect(SpecificationVersion.DRAFT_7)
       InputStream ins = Thread.currentThread().getContextClassLoader().getResourceAsStream("json_schema/openehr_${flavor}_${rm_version}_all.json")
-      this.schema = factory.getSchema(ins)
+      this.schema = registry.getSchema(ins)
    }
 
    String getSelectedSchema()
@@ -67,27 +70,27 @@ class JsonInstanceValidation {
    /*
    JsonInstanceValidation(String uri)
    {
-      JsonSchemaFactory factory = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V7)
-      this.schema = factory.getSchema(new URI(uri))
+      SchemaRegistry registry = SchemaRegistry.withDefaultDialect(SpecificationVersion.DRAFT_7)
+      this.schema = registry.getSchema(SchemaLocation.of(uri))
    }
    */
 
    // validate parsed json
-   // https://javadoc.io/doc/com.networknt/json-schema-validator/1.0.51/com/networknt/schema/ValidationMessage.html
-   Set<ValidationMessage> validate(JsonNode json)
+   // https://javadoc.io/doc/com.networknt/json-schema-validator/latest/com.networknt.schema/com/networknt/schema/Error.html
+   List<com.networknt.schema.Error> validate(JsonNode json)
    {
       this.schema.validate(json)
    }
 
    // validate json file contents
-   Set<ValidationMessage> validate(String jsonContents)
+   List<com.networknt.schema.Error> validate(String jsonContents)
    {
       ObjectMapper mapper = new ObjectMapper()
       JsonNode json = mapper.readTree(jsonContents)
       this.schema.validate(json)
    }
 
-   Set<ValidationMessage> validate(Map jsonParsed)
+   List<com.networknt.schema.Error> validate(Map jsonParsed)
    {
       ObjectMapper mapper = new ObjectMapper()
       JsonNode json = mapper.valueToTree(jsonParsed)

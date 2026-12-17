@@ -40,7 +40,7 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
       ]
 
       InputStream ins
-      Set<ValidationMessage> errors
+      List<com.networknt.schema.Error> errors
 
       def slurper = new JsonSlurper()
       def map
@@ -97,7 +97,7 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
       [_type: 'DV_DURATION', value: 'P2D']
    ]
 
-   private Set<ValidationMessage> validateAccuracy(String flavor, String version, String type, Map accuracy)
+   private List<com.networknt.schema.Error> validateAccuracy(String flavor, String version, String type, Map accuracy)
    {
       def element = [
          _type: 'ELEMENT',
@@ -184,7 +184,37 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
             ]
 
             def errors = new JsonInstanceValidation(flavor, version).validate(status)
-            assert errors*.message == ['$.uid._type: is missing but it is required'], "$flavor $version: $errors"
+            assert errors.size() == 1 && errors[0].keyword == 'required' && errors[0].arguments == ['_type'] && errors[0].instanceLocation.toString() == '/uid', "$flavor $version: $errors"
+         }
+      }
+   }
+
+   /**
+    * The time to validate a valid document must not depend on how deeply it is nested.
+    * With json-schema-validator up to 1.0.79 the time doubled with each level of nesting of
+    * the polymorphic attributes (CLUSTER in CLUSTER): a document of 2 KB with 20 levels took
+    * several seconds to minutes with the rm schemas. With the version used now it takes a few
+    * milliseconds, so the limit is generous.
+    */
+   void testValidationTimeDoesNotGrowWithNestingDepth()
+   {
+      def name = [_type: 'DV_TEXT', value: 'text']
+      def depth = 20
+      def inner = [_type: 'ELEMENT', archetype_node_id: 'at0001', name: name]
+      depth.times {
+         inner = [_type: 'CLUSTER', archetype_node_id: 'at0001', name: name, items: [inner]]
+      }
+      def tree = [_type: 'ITEM_TREE', archetype_node_id: 'at0001', name: name, items: [inner]]
+
+      ['rm', 'api'].each { flavor ->
+         ['1.0.2', '1.0.3', '1.0.4', '1.1.0'].each { version ->
+            def validator = new JsonInstanceValidation(flavor, version)
+            def start = System.nanoTime()
+            def errors = validator.validate(tree)
+            def millis = (System.nanoTime() - start) / 1_000_000
+
+            assert errors.size() == 0, "$flavor $version: $errors"
+            assert millis < 5000, "$flavor $version: validating $depth nested levels took $millis ms"
          }
       }
    }
@@ -194,7 +224,7 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
       ['rm', 'api'].each { flavor ->
          ['1.0.2', '1.0.3', '1.0.4', '1.1.0'].each { version ->
             def errors = new JsonInstanceValidation(flavor, version).validate([foo: 'bar'])
-            assert errors*.message == ['$._type: is missing but it is required'], "$flavor $version: $errors"
+            assert errors.size() == 1 && errors[0].keyword == 'required' && errors[0].arguments == ['_type'] && errors[0].instanceLocation.toString() == '', "$flavor $version: $errors"
          }
       }
    }
@@ -225,7 +255,7 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
       FLAVORS.each { flavor ->
          VERSIONS.each { version ->
             def errors = new JsonInstanceValidation(flavor, version).validate([_type: 'WHATEVER', q: 1])
-            assert errors.size() == 1 && errors.first().message.startsWith('$._type:'), "$flavor $version: $errors"
+            assert errors.size() == 1 && errors.first().instanceLocation.toString() == '/_type', "$flavor $version: $errors"
          }
       }
    }
@@ -246,7 +276,7 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
                ]]
             ])
             def errors = new JsonInstanceValidation(flavor, version).validate(status)
-            assert errors.any { it.message.startsWith('$.other_details.items[0].value._type:') }, "$flavor $version: $errors"
+            assert errors.any { it.instanceLocation.toString() == '/other_details/items/0/value/_type' }, "$flavor $version: $errors"
          }
       }
    }
@@ -263,7 +293,7 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
                events: [[_type: 'FOO', x: 1]]
             ]
             def errors = new JsonInstanceValidation(flavor, version).validate(history)
-            assert errors.any { it.message.startsWith('$.events[0]._type:') }, "$flavor $version: $errors"
+            assert errors.any { it.instanceLocation.toString() == '/events/0/_type' }, "$flavor $version: $errors"
          }
       }
    }
@@ -276,14 +306,14 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
          VERSIONS.each { version ->
             types.each { type ->
                def errors = new JsonInstanceValidation(flavor, version).validate([_type: type, not_an_attribute: 1])
-               assert !errors.any { it.message.startsWith('$._type:') }, "$flavor $version $type: $errors"
+               assert !errors.any { it.instanceLocation.toString() == '/_type' }, "$flavor $version $type: $errors"
                assert errors.any { it.message.contains('not_an_attribute') }, "$flavor $version $type: $errors"
             }
          }
       }
    }
 
-   private Set<ValidationMessage> validateElementValue(String flavor, String version, String type, String value)
+   private List<com.networknt.schema.Error> validateElementValue(String flavor, String version, String type, String value)
    {
       def status = ehrStatusWith(version, [
          _type: 'ITEM_TREE',
@@ -354,14 +384,14 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
 
       def rm_version = map.archetype_details.rm_version
 
-      Set<ValidationMessage> errors = jsonValidator.validate(map) // transforms map to json node then validates
+      List<com.networknt.schema.Error> errors = jsonValidator.validate(map) // transforms map to json node then validates
 
       assert errors
 
-      def err_name = errors.find{ it.message == "\$.name: is missing but it is required" }
+      def err_name = errors.find{ it.keyword == 'required' && it.arguments == ['name'] && it.instanceLocation.toString() == '' }
 
       assert err_name
-      assert err_name.type == "required"
+      assert err_name.keyword == "required"
    }
 
    void testValidation102InvalidEhrStatus()
@@ -385,14 +415,14 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
 
       //def rm_version = map.archetype_details.rm_version
 
-      Set<ValidationMessage> errors = jsonValidator.validate(map) // transforms map to json node then validates
+      List<com.networknt.schema.Error> errors = jsonValidator.validate(map) // transforms map to json node then validates
 
       assert errors
 
-      def err_archetype_details = errors.find{ it.message == "\$.archetype_details: is missing but it is required" }
+      def err_archetype_details = errors.find{ it.keyword == 'required' && it.arguments == ['archetype_details'] && it.instanceLocation.toString() == '' }
 
       assert err_archetype_details
-      assert err_archetype_details.type == "required"
+      assert err_archetype_details.keyword == "required"
    }
 
    void testValidation102ContributionForImportWithTwoVersions()
@@ -413,7 +443,7 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
       assert map.versions instanceof List
       assert map.versions.size() == 2
 
-      Set<ValidationMessage> errors = jsonValidator.validate(map)
+      List<com.networknt.schema.Error> errors = jsonValidator.validate(map)
 
       assert !errors : errors*.message.join('\n')
    }
