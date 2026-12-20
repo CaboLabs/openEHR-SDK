@@ -919,6 +919,21 @@ class OpenEhrJsonParserQuick {
    // TODO: parse identity dto
 
 
+   /**
+    * PARTY_RELATIONSHIP.source and .target are mandatory (1..1) and are objects: a PARTY_REF in the RM flavor
+    * and an actor in the DTO flavor.
+    */
+   private Map requirePartyRelationshipEnd(Map map, String attribute)
+   {
+      def end = map[attribute]
+      if (!(end instanceof Map))
+      {
+         throw new JsonParseException("PARTY_RELATIONSHIP.${attribute} is required and must be an object")
+      }
+      return end
+   }
+
+
    private PartyRelationshipDto parsePARTY_RELATIONSHIPDto(Map map)
    {
       def rel = new PartyRelationshipDto()
@@ -939,14 +954,24 @@ class OpenEhrJsonParserQuick {
       }
 
 
-      def type = map.source._type
+      def source = this.requirePartyRelationshipEnd(map, 'source')
+      def type = source._type
+      if (!type)
+      {
+         throw new JsonParseException("_type required for PARTY_RELATIONSHIP.source")
+      }
       def method = 'parse'+ type +'Dto'
-      rel.source = this."$method"(map.source)
+      rel.source = this."$method"(source)
 
 
-      type = map.target._type
+      def target = this.requirePartyRelationshipEnd(map, 'target')
+      type = target._type
+      if (!type)
+      {
+         throw new JsonParseException("_type required for PARTY_RELATIONSHIP.target")
+      }
       method = 'parse'+ type +'Dto'
-      rel.target = this."$method"(map.target)
+      rel.target = this."$method"(target)
 
 
       if (map.time_validity)
@@ -981,9 +1006,9 @@ class OpenEhrJsonParserQuick {
          rel.details = this."$method"(map.details, rel)
       }
 
-      rel.source = this.parsePARTY_REF(map.source)
+      rel.source = this.parsePARTY_REF(this.requirePartyRelationshipEnd(map, 'source'))
 
-      rel.target = this.parsePARTY_REF(map.target)
+      rel.target = this.parsePARTY_REF(this.requirePartyRelationshipEnd(map, 'target'))
 
       if (map.time_validity)
       {
@@ -1610,6 +1635,11 @@ class OpenEhrJsonParserQuick {
 
       p.namespace = json.namespace
       p.type = json.type
+
+      if (!(json.id instanceof Map))
+      {
+         throw new JsonParseException("PARTY_REF.id is required and must be an object")
+      }
 
       String type = json.id._type
       if (!type)
