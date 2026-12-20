@@ -1463,4 +1463,50 @@ class OpenEhrJsonParserTest extends GroovyTestCase {
       }
       return pairs
    }
+
+   private String referralWithDuration(String duration)
+   {
+      String path = PS +"canonical_json"+ PS +"referral.json"
+      String json = new File(getClass().getResource(path).toURI()).text
+      assert json.contains('"value": "PT30M"')
+      return json.replace('"value": "PT30M"', '"value": '+ JsonOutput.toJson(duration))
+   }
+
+   // DV_DURATION.Value_valid, see Iso8601Duration for the accepted syntax
+   void testJsonParserValidDuration()
+   {
+      ['PT30M', 'P2W3D', '-P3M', 'PT0.5S'].each { duration ->
+
+         [new OpenEhrJsonParser(), new OpenEhrJsonParserQuick()].each { parser ->
+
+            def c = parser.parseJson(referralWithDuration(duration))
+            assert c
+         }
+      }
+   }
+
+   void testJsonParserInvalidDuration()
+   {
+      ['P', 'PT', 'P1YT', '1Y', 'P1.5Y2M', 'PT0,5S', ''].each { duration ->
+
+         [new OpenEhrJsonParser(), new OpenEhrJsonParserQuick()].each { parser ->
+
+            Throwable e = null
+            try
+            {
+               parser.parseJson(referralWithDuration(duration))
+            }
+            catch (com.cabolabs.openehr.formats.JsonParseException ex)
+            {
+               e = ex
+            }
+            assert e, "${duration} ${parser.getClass().simpleName} should fail"
+
+            // the root parse method wraps the exception, the cause has the duration error
+            def messages = []
+            for (Throwable t = e; t != null; t = t.cause) messages << t.message
+            assert messages.any{ it?.contains("DV_DURATION.value '${duration}' is not a valid ISO 8601 duration") }, "${duration} ${parser.getClass().simpleName}: ${messages}"
+         }
+      }
+   }
 }

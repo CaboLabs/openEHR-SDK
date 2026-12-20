@@ -2207,6 +2207,12 @@ class OpenEhrJsonParser {
 
    private DvDuration parseDV_DURATION(Map json)
    {
+      // DV_DURATION.Value_valid
+      if (!(json.value instanceof String) || !DvDuration.isValid(json.value))
+      {
+         throw new JsonParseException("DV_DURATION.value '${json.value}' is not a valid ISO 8601 duration")
+      }
+
       DvDuration d = new DvDuration()
 
       d.value = json.value

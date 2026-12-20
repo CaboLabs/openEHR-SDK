@@ -125,4 +125,24 @@ class FlatMapSerializerTest extends GroovyTestCase {
 
       println JsonOutput.prettyPrint(JsonOutput.toJson(rm_compo))
    }
+
+   // DV_DURATION.magnitude is computed from the value, it's not an attribute, so it's not in the flat map
+   void testFlatMapDurationHasNoMagnitude()
+   {
+      String path = PS +"canonical_json"+ PS +"amd_assessment.en.v1.json"
+      String json = new File(getClass().getResource(path).toURI()).text
+      Composition c = (Composition)new OpenEhrJsonParser().parseJson(json)
+
+      def flat = new FlatMapSerializer()
+      flat.serialize(c)
+      def map = flat.getSerializedMap()
+
+      def durationValuePaths = map.findAll{ k, v -> v == 'PT12H40M28S' }*.key
+      assert durationValuePaths
+
+      durationValuePaths.each { valuePath ->
+         assert valuePath.endsWith('/value')
+         assert !map.containsKey(valuePath[0..-('value'.size() + 1)] + 'magnitude')
+      }
+   }
 }
