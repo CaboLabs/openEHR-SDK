@@ -118,4 +118,55 @@ class PartyRelationshipParserTest extends GroovyTestCase
    {
       assert reason { new OpenEhrJsonParserQuick().parseJson(relationship(source: ref([value: 'x']), target: ref())) } == '_type required for PARTY_REF.id'
    }
+
+   // -- With schema validation ------------------------------------------------------
+   // The JSON Schemas (flavors rm and api) type source and target as PARTY_REF, so a wrong _type is a schema error
+   // and the parser returns null with the errors, before any parse method is looked up: no MissingMethodException.
+
+   private static String validatedRelationship(Map ends)
+   {
+      def details = [
+         archetype_id: [_type: 'ARCHETYPE_ID', value: 'openEHR-DEMOGRAPHIC-PARTY_RELATIONSHIP.generic_relationship.v1'],
+         template_id:  [_type: 'TEMPLATE_ID', value: 'generic_relationship'],
+         rm_version:   '1.0.2'
+      ]
+      JsonOutput.toJson([
+         _type: 'PARTY_RELATIONSHIP', name: NAME, archetype_node_id: 'at0001', archetype_details: details,
+         uid: [_type: 'HIER_OBJECT_ID', value: '11111111-8e43-407a-bcb1-90bd88fd52f3']
+      ] + ends)
+   }
+
+   private static void assertSchemaErrorForWrongType(OpenEhrJsonParserQuick parser, String json, String path)
+   {
+      def relationship = parser.parseJson(json) // must not throw
+      assert relationship == null
+      def errors = parser.jsonValidationErrors
+      assert errors.size() == 1
+      assert errors[0].message.startsWith("${path}._type")
+      assert errors[0].message.contains('PARTY_REF')
+   }
+
+   void testRmFlavorWrongSourceTypeIsASchemaError()
+   {
+      assertSchemaErrorForWrongType(new OpenEhrJsonParserQuick(true), validatedRelationship(source: ref().plus(_type: 'FOO'), target: ref()), '$.source')
+   }
+
+   void testRmFlavorWrongTargetTypeIsASchemaError()
+   {
+      assertSchemaErrorForWrongType(new OpenEhrJsonParserQuick(true), validatedRelationship(source: ref(), target: ref().plus(_type: 'FOO')), '$.target')
+   }
+
+   void testApiFlavorWrongSourceTypeIsASchemaError()
+   {
+      def parser = new OpenEhrJsonParserQuick(true)
+      parser.setSchemaFlavorAPI()
+      assertSchemaErrorForWrongType(parser, validatedRelationship(source: ref().plus(_type: 'FOO'), target: ref()), '$.source')
+   }
+
+   void testApiFlavorWrongTargetTypeIsASchemaError()
+   {
+      def parser = new OpenEhrJsonParserQuick(true)
+      parser.setSchemaFlavorAPI()
+      assertSchemaErrorForWrongType(parser, validatedRelationship(source: ref(), target: ref().plus(_type: 'FOO')), '$.target')
+   }
 }
