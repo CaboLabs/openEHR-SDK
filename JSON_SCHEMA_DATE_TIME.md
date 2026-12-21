@@ -24,15 +24,18 @@ valid for any OPT.
 
 ## Schemas
 
-| Schema | `DV_DATE`, `DV_TIME`, `DV_DATE_TIME` `value` |
-|---|---|
-| `openehr_rm_1.0.2`, `openehr_rm_1.0.3`, `openehr_api_1.0.2` | Changed: RFC 3339 `format` replaced by an ISO 8601 `pattern` (see below) |
-| `openehr_rm_1.0.4`, `openehr_rm_1.1.0`, `openehr_api_1.0.3` | Unchanged: plain `string` |
-| `openehr_api_1.0.4`, `openehr_api_1.1.0` | Unchanged: plain `string` with `minLength: 1` |
+All bundled schemas (`openehr_rm_*`, `openehr_api_*` and `openehr_schema.json`)
+check `DV_DATE.value`, `DV_TIME.value` and `DV_DATE_TIME.value` with the same
+ISO 8601 `pattern`. The API 1.0.2-1.1.0 schemas keep their `minLength: 1`.
 
-Only the first group used `format`, so only those three files needed to change.
+| Schema | Before |
+|---|---|
+| `openehr_rm_1.0.2`, `openehr_rm_1.0.3`, `openehr_api_1.0.2` | RFC 3339 `format`, which rejected partial and zone-less values |
+| `openehr_rm_1.0.4`, `openehr_rm_1.1.0`, `openehr_api_1.0.3`, `openehr_api_1.0.4`, `openehr_api_1.1.0`, `openehr_schema.json` | plain `string`, any text passed |
 
 ## What the patterns accept
+
+The schema checks the format of the value, not that it makes sense as a date.
 
 - Extended and basic ISO 8601, from year precision up to seconds, with an
   optional fraction of a second written with a dot (`10:30:45.5`) and an
@@ -40,28 +43,35 @@ Only the first group used `format`, so only those three files needed to change.
 - Coarse range checks: month 01-12, day 01-31, hour 00-23, minute and second
   00-59.
 
-What the schema does not check, because a regular expression cannot:
+What the schema does not check:
 
-- Days that do not exist in a month (`2024-02-30`, `2023-02-29`). The
-  validator (`Iso8601Parser`, used by `RmValidator2`) rejects these.
-- The comma as a fraction separator (`10:30:45,5`). ISO 8601 allows it and the
-  SDK parser and validator accept it, because the shipped canonical XML and the
-  XML generators use it (`20210718T193321,704-0300`). JSON values use the dot,
-  so the schemas do not accept the comma.
+- Days that do not exist in a month (`2024-02-30`, `2023-02-29`). This is a
+  second step, when the String is converted into a date value (for example to
+  store it). `Iso8601Parser` already rejects these when validating against the
+  OPT.
+- The comma as a fraction separator (`10:30:45,5`). JSON values use the dot, so
+  the schemas reject the comma. The parser and validator accept it because the
+  shipped canonical XML and the XML generators use it
+  (`20210718T193321,704-0300`).
 - Whether the value satisfies the precision constraint of the template. That is
   checked after parsing, against the OPT.
 
-The schema is a first filter and the OPT validation is the final check. The
-schema is never stricter than the parser, except for the comma, and is looser
-only on calendar days.
+## Fields that are always a full date/time
 
-## Not changed
+Partial values are meant for data entered by a person who may remember only the
+year and month. System-calculated values, like a creation time, are always full.
+The schemas can't tell the two apart, because they share the `DV_DATE_TIME`
+definition, so a partial value is accepted anywhere by the schema. Where only a
+full value makes sense, an OPT can constrain it with a complete pattern.
+`GENERIC_CONTENT_ITEM.creation_time` and `authorisation_time` keep
+`format: date-time` in all schemas, since they are system values.
 
-- `DV_DURATION.value` still uses `format: duration` in the 1.0.2/1.0.3 schemas.
-  RFC 3339 durations do not allow weeks combined with other designators, and
-  the openEHR duration format does. Not reviewed yet.
-- `GENERIC_CONTENT_ITEM.creation_time` and `authorisation_time` use
-  `format: date-time` in all schemas. Not reviewed yet.
+## To review later
+
+- `DV_DURATION.value` uses `format: duration` in the 1.0.2 and 1.0.3 schemas, and
+  is a plain string in the others. RFC 3339 durations do not allow weeks combined
+  with other designators, and the openEHR duration format does. A duration is not
+  a date/time format, so it needs its own review.
 
 ## Tests
 

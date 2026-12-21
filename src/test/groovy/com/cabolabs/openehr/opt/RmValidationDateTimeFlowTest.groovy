@@ -284,7 +284,7 @@ class RmValidationDateTimeFlowTest extends GroovyTestCase {
       assert violations > 100
    }
 
-   // a value that is not ISO 8601 is rejected by the RM 1.0.2 and 1.0.3 schemas, the 1.1.0 schema accepts any string and the validation against the OPT rejects it
+   // a value that is not ISO 8601 is rejected by the schemas of all the RM versions, and by the validation against the OPT if the schema validation is skipped
    void testNotIso8601ThroughTheFlow()
    {
       def bad = [(Kind.DATE): '2024-1', (Kind.TIME): '10:3', (Kind.DATE_TIME): '2024-10-17 10:30']
@@ -303,16 +303,16 @@ class RmValidationDateTimeFlowTest extends GroovyTestCase {
          def original = items[t].value.value
          items[t].value.value = bad[kind]
 
-         ['1.0.2', '1.0.3'].each { rm_version ->
+         ['1.0.2', '1.0.3', '1.0.4', '1.1.0'].each { rm_version ->
             def parser = new OpenEhrJsonParser(true)
             assert parseJson(compo, rm_version, parser) == null, "'${bad[kind]}' should not pass the RM ${rm_version} schema"
             assert parser.jsonValidationErrors
             assert parser.jsonValidationErrors.any { it.message.contains(bad[kind]) || it.message.contains('pattern') }
          }
 
-         def parser = new OpenEhrJsonParser(true)
+         def parser = new OpenEhrJsonParser(false) // no schema validation
          def parsed = parseJson(compo, '1.1.0', parser)
-         assert parsed, "'${bad[kind]}' should pass the RM 1.1.0 schema"
+         assert parsed, "'${bad[kind]}' should be parsed when the schema validation is skipped"
 
          def errors = errorsByItem(validate(parsed))
          assert errors.keySet() == [t].toSet()

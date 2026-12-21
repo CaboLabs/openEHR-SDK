@@ -23,8 +23,9 @@ import groovy.util.GroovyTestCase
  * ISO 8601 value should not pass. The constraints of the OPT are checked after the JSON is parsed
  * into the RM (see RmValidationDateTimeFlowTest).
  *
- * The schemas of RM 1.0.2 and 1.0.3 check the format of the values with a pattern. The schemas of
- * RM 1.0.4 and 1.1.0 just declare the values as strings, so everything that is a string passes.
+ * All the bundled schemas (RM and API, all versions) check the format of the values with the same
+ * pattern. The schemas check the format only: a day that doesn't exist in a month (2024-02-30) passes
+ * and is checked later by the parser.
  */
 class DateTimeJsonSchemaValidationTest extends GroovyTestCase {
 
@@ -150,10 +151,13 @@ class DateTimeJsonSchemaValidationTest extends GroovyTestCase {
       }
    }
 
-   // RM 1.0.2 and 1.0.3 check the format: it passes the schema if and only if it is an ISO 8601 value (except the days of the month)
-   void testSchemasWithFormatChecks()
+   static final List ALL_SCHEMAS = [['rm', '1.0.2'], ['rm', '1.0.3'], ['rm', '1.0.4'], ['rm', '1.1.0'],
+                                    ['api', '1.0.2'], ['api', '1.0.3'], ['api', '1.0.4'], ['api', '1.1.0']]
+
+   // every schema: a value passes if and only if it has an ISO 8601 format (except the days of the month)
+   void testSchemasCheckTheFormat()
    {
-      [['rm', '1.0.2'], ['rm', '1.0.3'], ['api', '1.0.2']].each { flavor, version ->
+      ALL_SCHEMAS.each { flavor, version ->
          TYPES.each { type, spec ->
             // valid, including all the partial values and the values with no time zone
             spec.values.each { components, list ->
@@ -187,24 +191,10 @@ class DateTimeJsonSchemaValidationTest extends GroovyTestCase {
       }
    }
 
-   // RM 1.0.4 and 1.1.0 declare the values as strings, the constraint is checked when validating against the OPT
-   void testSchemasWithStringValues()
-   {
-      [['rm', '1.0.4'], ['rm', '1.1.0'], ['api', '1.0.4'], ['api', '1.1.0']].each { flavor, version ->
-         TYPES.each { type, spec ->
-            (spec.values.values().flatten() + spec.bad).each { v ->
-               // the API schemas require at least 1 character
-               boolean expected = !(flavor == 'api' && v == '')
-               assert schemaAccepts(flavor, version, type, v) == expected, "'${v}' should ${expected ? '' : 'not '}pass the ${flavor} ${version} schema as ${type}"
-            }
-         }
-      }
-   }
-
    // all the schema versions need a string
    void testNonStringValues()
    {
-      [['rm', '1.0.2'], ['rm', '1.0.3'], ['rm', '1.0.4'], ['rm', '1.1.0'], ['api', '1.0.2'], ['api', '1.0.3'], ['api', '1.0.4'], ['api', '1.1.0']].each { flavor, version ->
+      ALL_SCHEMAS.each { flavor, version ->
          TYPES.keySet().each { type ->
             [2024, true, 10.5, null, [], [:]].each { v ->
                assert !schemaAccepts(flavor, version, type, v), "${v} should not pass the ${flavor} ${version} schema as ${type}"
@@ -229,13 +219,11 @@ class DateTimeJsonSchemaValidationTest extends GroovyTestCase {
             assert errors.isEmpty(), "${value} should pass the whole composition validation of the RM ${version} schema as ${type}: ${errors.take(3)}"
          }
 
-         // and one that is not an ISO 8601 value is rejected when the schema checks the format
-         if (['1.0.2', '1.0.3'].contains(version))
-         {
-            def copy = prepare(compo, 'DV_DATE_TIME')
-            setValues(copy, 'DV_DATE_TIME', '2024-10-17 10:30')
-            assert !validator.validate(JsonOutput.toJson(copy)).isEmpty()
-         }
+         // and one that is not an ISO 8601 value is rejected
+         def copy = prepare(compo, 'DV_DATE_TIME')
+         setValues(copy, 'DV_DATE_TIME', '2024-10-17 10:30')
+         assert !validator.validate(JsonOutput.toJson(copy)).isEmpty(), "RM ${version} schema accepts a date/time with a space"
+
       }
    }
 }
