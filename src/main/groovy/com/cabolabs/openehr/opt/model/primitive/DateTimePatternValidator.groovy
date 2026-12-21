@@ -2,7 +2,9 @@ package com.cabolabs.openehr.opt.model.primitive
 
 import com.cabolabs.openehr.opt.model.validation.ValidationResult
 
-import java.time.YearMonth
+import com.cabolabs.openehr.temporal.InvalidTemporalValueException
+import com.cabolabs.openehr.temporal.Iso8601Parser
+
 import java.util.regex.Matcher
 
 /**
@@ -20,10 +22,10 @@ import java.util.regex.Matcher
  * partial values (e.g. '2024' or '2024-10' for a date, '10' or '10:30' for a time). That is the
  * constraint used for date/time nodes that the OPT doesn't constrain (e.g. injected by complete()).
  *
- * The value must be a valid ISO 8601 value in its whole: extended (2024-10-17T10:30:00) or
- * basic (20241017T103000) format (not mixed), components in range (no 2024-02-30), optional
- * seconds fraction with '.' or ',', and optional time zone (Z, +hh, +hhmm, +hh:mm). Trailing
- * characters are not allowed.
+ * The value is parsed by Iso8601Parser, that checks it is a valid ISO 8601 value in its whole
+ * (see its documentation for the supported formats), then the components present in the value
+ * are checked against the pattern. The time zone and the decimals of the second are not
+ * constrained by the pattern.
  */
 class DateTimePatternValidator {
 
@@ -36,31 +38,19 @@ class DateTimePatternValidator {
    private static final def TIME_PATTERN      = ~/(?i)^(hh|\?\?|XX):(mm|\?\?|XX):(ss|\?\?|XX)$/
    private static final def DATE_TIME_PATTERN = ~/(?i)^yyyy-(mm|\?\?|XX)-(dd|\?\?|XX)T(hh|\?\?|XX):(mm|\?\?|XX):(ss|\?\?|XX)$/
 
-   // ISO 8601 values, extended and basic formats
-   private static final String TZ = /(Z|[+-]\d{2}(?::?\d{2})?)?/
-
-   private static final def DATE_EXTENDED = ~/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/
-   private static final def DATE_BASIC    = ~/^(\d{4})(?:(\d{2})(\d{2})?)?$/
-
-   private static final def TIME_EXTENDED = ~("^(\\d{2})(?::(\\d{2})(?::(\\d{2})(?:[.,](\\d+))?)?)?"+ TZ +'$')
-   private static final def TIME_BASIC    = ~("^(\\d{2})(?:(\\d{2})(?:(\\d{2})(?:[.,](\\d+))?)?)?"+ TZ +'$')
-
-   private static final def DATE_TIME_EXTENDED = ~("^(\\d{4})(?:-(\\d{2})(?:-(\\d{2})(?:T(\\d{2})(?::(\\d{2})(?::(\\d{2})(?:[.,](\\d+))?)?)?"+ TZ +")?)?)?\$")
-   private static final def DATE_TIME_BASIC    = ~("^(\\d{4})(?:(\\d{2})(?:(\\d{2})(?:T(\\d{2})(?:(\\d{2})(?:(\\d{2})(?:[.,](\\d+))?)?)?"+ TZ +")?)?)?\$")
-
-
    static ValidationResult validateDate(String value, String pattern)
    {
       List rules = rulesFor(pattern, DATE_PATTERN, [REQUIRED, OPTIONAL, OPTIONAL])
       if (rules == null) return unsupportedPattern(pattern, 'date')
 
-      List components = parse(value, [DATE_EXTENDED, DATE_BASIC], 3)
-      if (components == null || !validRanges(components))
+      try
       {
-         return new ValidationResult(isValid: false, message: "value '${value}' is not a valid ISO 8601 date")
+         return check(value, pattern, Iso8601Parser.parseDate(value).components.take(3), rules, 'date')
       }
-
-      return check(value, pattern, components, rules, 'date')
+      catch (InvalidTemporalValueException e)
+      {
+         return new ValidationResult(isValid: false, message: e.message)
+      }
    }
 
    static ValidationResult validateTime(String value, String pattern)
@@ -68,14 +58,15 @@ class DateTimePatternValidator {
       List rules = rulesFor(pattern, TIME_PATTERN, [REQUIRED, OPTIONAL, OPTIONAL])
       if (rules == null) return unsupportedPattern(pattern, 'time')
 
-      // time components are at the same positions as in a date time, after the date
-      List components = parse(value, [TIME_EXTENDED, TIME_BASIC], 4)
-      if (components == null || !validRanges([null, null, null] + components))
+      try
       {
-         return new ValidationResult(isValid: false, message: "value '${value}' is not a valid ISO 8601 time")
+         // the time components are the last 3 of the 6 components: hour, minute, second
+         return check(value, pattern, Iso8601Parser.parseTime(value).components.drop(3), rules, 'time')
       }
-
-      return check(value, pattern, components.take(3), rules, 'time')
+      catch (InvalidTemporalValueException e)
+      {
+         return new ValidationResult(isValid: false, message: e.message)
+      }
    }
 
    static ValidationResult validateDateTime(String value, String pattern)
@@ -83,13 +74,14 @@ class DateTimePatternValidator {
       List rules = rulesFor(pattern, DATE_TIME_PATTERN, [REQUIRED, OPTIONAL, OPTIONAL, OPTIONAL, OPTIONAL, OPTIONAL])
       if (rules == null) return unsupportedPattern(pattern, 'datetime')
 
-      List components = parse(value, [DATE_TIME_EXTENDED, DATE_TIME_BASIC], 7)
-      if (components == null || !validRanges(components))
+      try
       {
-         return new ValidationResult(isValid: false, message: "value '${value}' is not a valid ISO 8601 datetime")
+         return check(value, pattern, Iso8601Parser.parseDateTime(value).components, rules, 'datetime')
       }
-
-      return check(value, pattern, components.take(6), rules, 'datetime')
+      catch (InvalidTemporalValueException e)
+      {
+         return new ValidationResult(isValid: false, message: e.message)
+      }
    }
 
    /**
@@ -128,60 +120,6 @@ class DateTimePatternValidator {
       if (component == '??') return OPTIONAL
       if (component.equalsIgnoreCase('XX')) return FORBIDDEN
       return REQUIRED
-   }
-
-   // Tries each format, returns the matched groups as Integers (null for missing components),
-   // the fraction (if any) is the last group and is returned as a String
-   private static List parse(String value, List formats, int groups)
-   {
-      if (value == null) return null
-
-      for (def format : formats)
-      {
-         Matcher m = (value =~ format)
-         if (m.matches())
-         {
-            List components = []
-            for (int i = 1; i <= groups; i++)
-            {
-               components << m.group(i)
-            }
-
-            // time zone is the group after the components and fraction (dates don't have it)
-            String tz = m.groupCount() > groups ? m.group(groups + 1) : null
-            if (tz && tz != 'Z' && !validTimeZone(tz)) return null
-
-            // all the components are numbers, except the seconds fraction that is kept as a String
-            boolean hasFraction = formats.size() > 0 && !formats[0].is(DATE_EXTENDED)
-            return components.withIndex().collect { c, i ->
-               (c != null && !(hasFraction && i == groups - 1)) ? Integer.parseInt(c) : c
-            }
-         }
-      }
-
-      return null
-   }
-
-   private static boolean validTimeZone(String tz)
-   {
-      String digits = tz.substring(1).replace(':', '')
-      int hours = Integer.parseInt(digits.substring(0, 2))
-      int minutes = digits.length() > 2 ? Integer.parseInt(digits.substring(2)) : 0
-      return hours <= 23 && minutes <= 59
-   }
-
-   // components: year, month, day, hour, minute, second (any can be null)
-   private static boolean validRanges(List c)
-   {
-      Integer year = c[0], month = c[1], day = c[2], hour = c[3], minute = c[4], second = c[5]
-
-      if (month != null && (month < 1 || month > 12)) return false
-      if (day != null && (day < 1 || day > YearMonth.of(year, month).lengthOfMonth())) return false
-      if (hour != null && hour > 23) return false
-      if (minute != null && minute > 59) return false
-      if (second != null && second > 59) return false
-
-      return true
    }
 
    private static ValidationResult check(String value, String pattern, List components, List rules, String kind)

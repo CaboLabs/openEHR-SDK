@@ -34,8 +34,8 @@ class DateTimePatternValidationTest extends GroovyTestCase {
    {
       [null, ''].each { p ->
          def c = new CDate(pattern: p)
-         valid(c, ['2024-10-17', '20241017', '2024-10', '202410', '2024', '2024-02-29'])
-         invalid(c, ['garbage', '', '2024-13-01', '2024-02-30', '2023-02-29', '2024-10-17garbage', '2024-10-1', '24-10-17', '2024-1017', '2024-10-17T10:00:00'])
+         valid(c, ['2024-10-17', '20241017', '2024-10', '2024', '2024-02-29'])
+         invalid(c, ['garbage', '', '202410', '2024-13-01', '2024-02-30', '2023-02-29', '2024-10-17garbage', '2024-10-1', '24-10-17', '2024-1017', '2024-10-17T10:00:00'])
       }
    }
 
@@ -63,7 +63,7 @@ class DateTimePatternValidationTest extends GroovyTestCase {
    void testDateForbiddenDayPattern()
    {
       def c = new CDate(pattern: 'yyyy-??-XX')
-      valid(c, ['2024-10', '2024', '202410'])
+      valid(c, ['2024-10', '2024'])
       invalid(c, ['2024-10-17', '20241017'])
 
       c = new CDate(pattern: 'yyyy-mm-XX')
@@ -126,7 +126,7 @@ class DateTimePatternValidationTest extends GroovyTestCase {
          '20241017T103000', '20241017T103000.5+0100', '2024-10-17T10:30', '2024-10-17T10', '2024-10-17', '2024-10', '2024'
       ])
       invalid(c, [
-         'garbage', '2024-10-17T', '2024-10-17T25:00:00', '2024-02-30T10:00:00', '2024-10-17T10:30:00garbage',
+         'garbage', '202410', '2024-10-17T', '2024-10-17T25:00:00', '2024-02-30T10:00:00', '2024-10-17T10:30:00garbage',
          '2024-10-17 10:30:00', '2024-10T10:00:00', '2024-10-17T103000', '20241017T10:30:00'
       ])
    }
