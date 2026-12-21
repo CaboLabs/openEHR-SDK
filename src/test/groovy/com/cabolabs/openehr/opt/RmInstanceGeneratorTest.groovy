@@ -246,4 +246,29 @@ class RmInstanceGeneratorTest extends GroovyTestCase {
       return report
    }
 
+
+   // Issue #239: generate_FOLDER used opt.definition.attributes instead of the attributes of the folder being generated,
+   // so each subfolder found the folders of the root again and the generation never ended (StackOverflowError).
+   void testRmIngenNestedFolders()
+   {
+      File file = new File(getClass().getResource(PS + "nested_folder.opt").toURI())
+      def opt = new OperationalTemplateParser().parse(file.text)
+
+      def folder = new RmInstanceGenerator().generateFolderFromOPT(opt)
+
+      assert folder.name.value == 'nested folders'
+
+      // root > subfolder > sub-subfolder, and the sub-subfolder has no subfolders: the template doesn't constrain them
+      assert folder.folders.size() == 1
+      def subfolder = folder.folders[0]
+      assert subfolder.name.value == 'subfolder'
+      assert subfolder.archetype_node_id == 'at0001'
+
+      assert subfolder.folders.size() == 1
+      def subsubfolder = subfolder.folders[0]
+      assert subsubfolder.name.value == 'sub-subfolder'
+      assert subsubfolder.archetype_node_id == 'at0002'
+
+      assert !subsubfolder.folders
+   }
 }
