@@ -383,7 +383,7 @@ class JsonInstanceCanonicalGenerator2 {
             content = content.take(oa.cardinality.interval.upper)
          }
 
-         compo.content = content
+         if (content) compo.content = content // optional, not written if empty
       }
 
       return compo
@@ -423,11 +423,11 @@ class JsonInstanceCanonicalGenerator2 {
    {
       def mobj = add_PARTY_elements(opt.definition, opt.definition.archetypeId)
 
-      def oa = o.attributes.find{ it.rmAttributeName == 'capabilities' }
+      def oa = opt.definition.attributes.find{ it.rmAttributeName == 'capabilities' }
 
       if (oa)
       {
-         def capabilities = processAttributeChildren(oa, parent_arch_id)
+         def capabilities = processAttributeChildren(oa, opt.definition.archetypeId)
 
          // it is possible the cardinality upper is lower than the items generated because there are more alternatives
          // defined than the upper, here we cut the elements to the upper, this check should be on any collection attribute
@@ -436,7 +436,7 @@ class JsonInstanceCanonicalGenerator2 {
             capabilities = capabilities.take(oa.cardinality.interval.upper)
          }
 
-         mobj.capabilities = capabilities
+         if (capabilities) mobj.capabilities = capabilities // optional, not written if empty
       }
 
       // TODO: if there are constraints for time_validity, consider those
@@ -470,7 +470,7 @@ class JsonInstanceCanonicalGenerator2 {
             contacts = contacts.take(oa.cardinality.interval.upper)
          }
 
-         mobj.contacts = contacts
+         if (contacts) mobj.contacts = contacts // optional, not written if empty
       }
 
       oa = opt.definition.attributes.find{ it.rmAttributeName == 'identities' }
@@ -521,7 +521,7 @@ class JsonInstanceCanonicalGenerator2 {
             addresses = addresses.take(oa.cardinality.interval.upper)
          }
 
-         mobj.addresses = addresses
+         if (addresses) mobj.addresses = addresses // optional, not written if empty
       }
       // TODO: if there is no constraint, there should be a list with one item generated since it's [1..*] in the RM
 
@@ -642,7 +642,13 @@ class JsonInstanceCanonicalGenerator2 {
 
             method = 'generate_'+ obj_type
 
-            attrs << "$method"(obj, parent_arch_id) // generate_OBSERVATION(a)
+            def generated = "$method"(obj, parent_arch_id) // generate_OBSERVATION(a)
+
+            // A CLUSTER without items is invalid (CLUSTER.items is 1..*), it happens when its items are only
+            // constrained by slots, which are not processed, so the cluster is left out
+            if (generated instanceof Map && generated._type == 'CLUSTER' && !generated.items) return
+
+            attrs << generated
          }
       }
 
@@ -1443,7 +1449,7 @@ class JsonInstanceCanonicalGenerator2 {
             items = items.take(oa.cardinality.interval.upper)
          }
 
-         mobj.items = items
+         if (items) mobj.items = items // optional, not written if empty
       }
 
       return mobj
@@ -1682,7 +1688,7 @@ class JsonInstanceCanonicalGenerator2 {
             events = events.take(oa.cardinality.interval.upper)
          }
 
-         mobj.events = events
+         if (events) mobj.events = events // optional, not written if empty
       }
 
       return mobj
@@ -1803,7 +1809,7 @@ class JsonInstanceCanonicalGenerator2 {
 
          // this doesn't work for item single because it's a list and should be an object,
          // but for the other structures it works OK
-         mobj[oa.rmAttributeName] = mattr
+         if (mattr) mobj[oa.rmAttributeName] = mattr // items and rows are optional, not written if empty
       }
 
       return mobj
@@ -1848,6 +1854,7 @@ class JsonInstanceCanonicalGenerator2 {
       }
 
       // no items?
+      // NOTE: processAttributeChildren leaves out a cluster without items
       if (!mobj.items)
       {
          // TODO: log warning about empty cluster
