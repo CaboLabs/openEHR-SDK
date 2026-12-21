@@ -322,6 +322,16 @@ class RmValidationDateTimeFlowTest extends GroovyTestCase {
       }
    }
 
+   // RM instances created in memory (no JSON, no schema validation) are fully checked by the OPT validation:
+   // a missing value (null) is reported for each ELEMENT
+   void testMissingValuesInMemory()
+   {
+      def compo = composition() // all the values are null
+      def report = validate(compo)
+      def missing = report.errors.findAll { it.error.contains('is required by existence') }
+      assert missing.size() == itemsOf(compo).size(), "${missing.size()} errors for ${itemsOf(compo).size()} ELEMENTs: ${report.errors*.error.take(3)}"
+   }
+
    // the days of the month are not checked by the schemas, only by the validation
    void testCalendarErrorsThroughTheFlow()
    {
