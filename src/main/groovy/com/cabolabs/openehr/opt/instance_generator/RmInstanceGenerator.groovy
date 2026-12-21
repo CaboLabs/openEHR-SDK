@@ -1378,7 +1378,8 @@ class RmInstanceGenerator {
          // TODO: call generate_DV_TEXT
       }
 
-      if (add_archetype_details)
+      // archetype_details only for archetype roots, a node inside an archetype has no archetype id (empty is an invalid ArchetypeId)
+      if (add_archetype_details && o.archetypeId)
       {
          loc.archetype_details = new Archetyped(
             archetype_id: new ArchetypeId(

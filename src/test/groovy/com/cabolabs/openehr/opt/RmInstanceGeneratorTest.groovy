@@ -271,4 +271,45 @@ class RmInstanceGeneratorTest extends GroovyTestCase {
 
       assert !subsubfolder.folders
    }
+
+   // Subfolders that are archetype roots keep their own archetype id (equal to the parent's or not) as archetype_node_id
+   // and archetype_details, nodes inside an archetype have an at-code and no archetype_details.
+   void testRmIngenNestedFoldersArchetypeRoots()
+   {
+      File file = new File(getClass().getResource(PS + "nested_folder_archetype_roots.opt").toURI())
+      def opt = new OperationalTemplateParser().parse(file.text)
+
+      def folder = new RmInstanceGenerator().generateFolderFromOPT(opt)
+
+      assert folder.archetype_node_id == 'openEHR-EHR-FOLDER.generic.v1'
+      assert folder.archetype_details.archetype_id.value == 'openEHR-EHR-FOLDER.generic.v1'
+
+      // subfolder is the root of another archetype
+      assert folder.folders.size() == 1
+      def subfolder = folder.folders[0]
+      assert subfolder.name.value == 'subfolder'
+      assert subfolder.archetype_node_id == 'openEHR-EHR-FOLDER.sub.v1'
+      assert subfolder.archetype_details.archetype_id.value == 'openEHR-EHR-FOLDER.sub.v1'
+      assert subfolder.archetype_details.template_id.value == 'nested_folder'
+
+      // sub-subfolder is a node inside the sub archetype: at-code and no archetype_details (not an empty archetype_id)
+      assert subfolder.folders.size() == 1
+      def subsubfolder = subfolder.folders[0]
+      assert subsubfolder.name.value == 'sub-subfolder'
+      assert subsubfolder.archetype_node_id == 'at0001'
+      assert subsubfolder.archetype_details == null
+   }
+
+   // Nodes inside the archetype of the root folder have no archetype_details either
+   void testRmIngenNestedFoldersNodesHaveNoArchetypeDetails()
+   {
+      File file = new File(getClass().getResource(PS + "nested_folder.opt").toURI())
+      def opt = new OperationalTemplateParser().parse(file.text)
+
+      def folder = new RmInstanceGenerator().generateFolderFromOPT(opt)
+
+      assert folder.archetype_details.archetype_id.value == 'openEHR-EHR-FOLDER.generic.v1'
+      assert folder.folders[0].archetype_details == null
+      assert folder.folders[0].folders[0].archetype_details == null
+   }
 }
