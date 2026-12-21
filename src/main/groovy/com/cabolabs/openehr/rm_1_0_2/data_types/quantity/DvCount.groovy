@@ -19,7 +19,7 @@ class DvCount extends DvAmount {
 
    DvAmount minus(DvAmount e)
    {
-      if (!(e instanceof DvCount)) throw new Exception("Can't substract "+ e.getClass() + " to DvCount")
+      if (!(e instanceof DvCount)) throw new Exception("Can't subtract "+ e.getClass() + " from DvCount")
 
       return new DvCount(magnitude: this.magnitude - e.magnitude)
    }

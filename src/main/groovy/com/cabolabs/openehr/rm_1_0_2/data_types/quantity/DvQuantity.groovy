@@ -29,8 +29,8 @@ class DvQuantity extends DvAmount {
 
    DvAmount minus(DvAmount e)
    {
-      if (!(e instanceof DvQuantity)) throw new Exception("Can't substract "+ e.getClass() + " to DvQuantity")
-      if (e.units != this.units) throw new Exception("Can't substract quantities with different units "+ this.units +" / "+ e.units)
+      if (!(e instanceof DvQuantity)) throw new Exception("Can't subtract "+ e.getClass() + " from DvQuantity")
+      if (e.units != this.units) throw new Exception("Can't subtract quantities with different units "+ this.units +" / "+ e.units)
 
       return new DvQuantity(
          magnitude: this.magnitude - e.magnitude,
