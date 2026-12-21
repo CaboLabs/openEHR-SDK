@@ -1,0 +1,59 @@
+# Future work
+
+Ideas and known gaps that are not part of the current work. Project wide.
+
+## Date/time
+
+- **Conversion API from openEHR date/time values to Java types.** Strict
+  conversions with a check method before converting (`canConvert`) and specific
+  exceptions when a value can't be converted (invalid value, partial value,
+  missing time zone). Built on `com.cabolabs.openehr.temporal.TemporalValue`,
+  which keeps the components, the fraction digits as written, the zone and the
+  format.
+- **Calendar validity at conversion.** The JSON schemas check only the format
+  (see `JSON_SCHEMA_DATE_TIME.md`). Days that don't exist in a month
+  (`2024-02-30`) are rejected by `Iso8601Parser` during the OPT validation, and
+  must also be rejected by the conversion, because the conversion can be
+  called on instances that were not validated.
+- **#259: `DvDateTime.toDate()` reads the fraction as milliseconds** (`.5` becomes
+  5 ms). It should use the fraction digits. Natural first step of the conversion
+  API.
+- **Conversion gaps:** `DvDateTime.toDate()` fails on partial values and on the
+  basic date format. `DvDate.toLocalDate()` fails on `2024`, `2024-10` and
+  `20241017`. `DvTime.toLocalTime()` fails on `10`, `1030` and any value with a
+  zone.
+- **Persistence of partial values (Atomik).** Store a completed full date/time
+  plus the precision, and rebuild the original openEHR value from both. Needs a
+  completion policy (start or end of the period), a flag for the time zone and
+  the number of fraction digits, so the stored value goes back to the same
+  openEHR value.
+- **`DV_DURATION`.** `format: duration` in the RM 1.0.2/1.0.3 schemas follows
+  RFC 3339, which doesn't allow weeks combined with other designators, and
+  openEHR does. Review the format and the duration conversion separately from
+  the date/time formats.
+- **`GENERIC_CONTENT_ITEM.creation_time`, `authorisation_time`** keep
+  `format: date-time` in all schemas because they are system values. Review if
+  they should accept the openEHR formats.
+- **Instance generator ignores date/time patterns.** `RmInstanceGenerator` emits
+  full date/times for patterns that forbid parts (`yyyy-mm-ddTXX:XX:XX`) and
+  sometimes leaves required values null.
+
+## Validation process
+
+The data goes through: JSON schema validation, parse into an RM instance,
+validation of the RM instance against the OPT, and the transformation to the
+persistent model. The OPT validation must keep checking everything that the
+schema checked, because RM instances can be created in memory, with no JSON.
+
+- **Configurable validation strategies.** When the data comes from JSON that
+  passed the schema validation, skip in the OPT validation the checks that the
+  schema already did (like the date/time format), as an optimization. Default
+  stays on full checking.
+- **Performance.** Look for small time savings in the validation path, for
+  example in `RmValidator2` and in the date/time parsing.
+
+## JSON schemas
+
+- `JsonInstanceValidation.schema_versions` maps `rm_1.0.4` to the
+  `openehr_rm_1.0.3_all.json` file. The constructor loads the right file, so
+  only `getSelectedSchema()` reports the wrong name.

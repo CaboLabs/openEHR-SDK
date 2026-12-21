@@ -66,12 +66,9 @@ full value makes sense, an OPT can constrain it with a complete pattern.
 `GENERIC_CONTENT_ITEM.creation_time` and `authorisation_time` keep
 `format: date-time` in all schemas, since they are system values.
 
-## To review later
+## Future work
 
-- `DV_DURATION.value` uses `format: duration` in the 1.0.2 and 1.0.3 schemas, and
-  is a plain string in the others. RFC 3339 durations do not allow weeks combined
-  with other designators, and the openEHR duration format does. A duration is not
-  a date/time format, so it needs its own review.
+Pending items (including the `DV_DURATION` review) are in `FUTURE_WORK.md`.
 
 ## Tests
 
