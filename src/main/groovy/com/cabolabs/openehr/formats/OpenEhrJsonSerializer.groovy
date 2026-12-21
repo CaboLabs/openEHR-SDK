@@ -356,9 +356,12 @@ class OpenEhrJsonSerializer {
       }
 
 
-      out.capabilities = []
-      r.capabilities.each { capability ->
-         out.capabilities << serializeCapability(capability)
+      if (r.capabilities) // optional, not written if empty
+      {
+         out.capabilities = []
+         r.capabilities.each { capability ->
+            out.capabilities << serializeCapability(capability)
+         }
       }
 
       return out
@@ -649,11 +652,14 @@ class OpenEhrJsonSerializer {
          out.context = this.serializeEventContext(o.context)
       }
 
-      out.content = []
-      o.content.each { content_item ->
+      if (o.content) // optional, not written if empty
+      {
+         out.content = []
+         o.content.each { content_item ->
 
-         method = this.method(content_item)
-         out.content << this."$method"(content_item)
+            method = this.method(content_item)
+            out.content << this."$method"(content_item)
+         }
       }
 
       return out
@@ -794,9 +800,12 @@ class OpenEhrJsonSerializer {
          out.performer = this.serializePartyRef(r.performer)
       }
 
-      out.capabilities = []
-      r.capabilities.each { capability ->
-         out.capabilities << serializeCapability(capability)
+      if (r.capabilities) // optional, not written if empty
+      {
+         out.capabilities = []
+         r.capabilities.each { capability ->
+            out.capabilities << serializeCapability(capability)
+         }
       }
 
       return out
@@ -828,10 +837,13 @@ class OpenEhrJsonSerializer {
          out.time_validity = this.serializeDvInterval(c.time_validity)
       }
 
-      out.addresses = []
-      c.addresses.each { address ->
+      if (c.addresses) // optional, not written if empty
+      {
+         out.addresses = []
+         c.addresses.each { address ->
 
-         out.addresses << this.serializeAddress(address)
+            out.addresses << this.serializeAddress(address)
+         }
       }
 
       return out
@@ -1266,11 +1278,14 @@ class OpenEhrJsonSerializer {
       String method
       Map _item
 
-      out.items = []
-      o.items.each { item ->
-         method = this.method(item)
-         _item = [_type: this.openEhrType(item)] + this."$method"(item)
-         out.items << _item
+      if (o.items) // optional, not written if empty
+      {
+         out.items = []
+         o.items.each { item ->
+            method = this.method(item)
+            _item = [_type: this.openEhrType(item)] + this."$method"(item)
+            out.items << _item
+         }
       }
 
       return out
@@ -1284,10 +1299,13 @@ class OpenEhrJsonSerializer {
 
       Map _item
 
-      out.items = []
-      o.items.each { item ->
-         _item = [_type: 'ELEMENT'] + this.serializeElement(item)
-         out.items << _item
+      if (o.items) // optional, not written if empty
+      {
+         out.items = []
+         o.items.each { item ->
+            _item = [_type: 'ELEMENT'] + this.serializeElement(item)
+            out.items << _item
+         }
       }
 
       return out
@@ -1310,9 +1328,12 @@ class OpenEhrJsonSerializer {
 
       this.fillLocatable(o, out)
 
-      out.rows = []
-      o.rows.each { cluster ->
-         out.rows << this.serializeCluster(cluster)
+      if (o.rows) // optional, not written if empty
+      {
+         out.rows = []
+         o.rows.each { cluster ->
+            out.rows << this.serializeCluster(cluster)
+         }
       }
 
       return out
@@ -1328,12 +1349,15 @@ class OpenEhrJsonSerializer {
       Map _item
       def method
 
-      out.items = []
-      s.items.each { content_item ->
+      if (s.items) // optional, not written if empty
+      {
+         out.items = []
+         s.items.each { content_item ->
 
-         method = this.method(content_item)
-         _item = [_type: this.openEhrType(content_item)] + this."$method"(content_item)
-         out.items << _item
+            method = this.method(content_item)
+            _item = [_type: this.openEhrType(content_item)] + this."$method"(content_item)
+            out.items << _item
+         }
       }
 
       return out
@@ -1384,12 +1408,15 @@ class OpenEhrJsonSerializer {
 
       Map _event
 
-      out.events = []
-      o.events.each { event ->
+      if (o.events) // optional, not written if empty
+      {
+         out.events = []
+         o.events.each { event ->
 
-         method = this.method(event)
-         _event = [_type: this.openEhrType(event)] + this."$method"(event)
-         out.events << _event
+            method = this.method(event)
+            _event = [_type: this.openEhrType(event)] + this."$method"(event)
+            out.events << _event
+         }
       }
 
       return out

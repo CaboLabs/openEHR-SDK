@@ -652,7 +652,13 @@ class RmInstanceGenerator {
          // generates as many objects as the miniml allowable in the container parent
          minimal_number_of_objects.times {
 
-            attrs << "$method"(obj, parent_arch_id) // generate_OBSERVATION(a)
+            def generated = "$method"(obj, parent_arch_id) // generate_OBSERVATION(a)
+
+            // A CLUSTER without items is invalid (CLUSTER.items is 1..*), it happens when its items are only
+            // constrained by slots, which are not processed, so the cluster is left out
+            if (generated instanceof Cluster && !generated.items) return
+
+            attrs << generated
          }
 
          // TEST
@@ -2602,6 +2608,7 @@ class RmInstanceGenerator {
       // but it has a SLOT or an open constraint, which doens't allow to generate a valid structure
 
       // no items?
+      // NOTE: processAttributeChildren leaves out a cluster without items
       if (!cluster.items)
       {
          // TODO: log warning about empty cluster
