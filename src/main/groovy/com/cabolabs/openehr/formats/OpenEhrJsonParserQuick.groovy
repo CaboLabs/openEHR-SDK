@@ -845,6 +845,29 @@ class OpenEhrJsonParserQuick {
       return this.parsePERSONDto(map)
    }
 
+   /**
+    * Parses a PARTY_RELATIONSHIP with its references resolved, as the server returns it when it is asked to resolve
+    * the refs (resolveRefs=true): source and target are the referenced parties, not PARTY_REFs.
+    *
+    * It is not what the API receives. For a POST or PUT, source and target are PARTY_REF and parseJson parses the
+    * relationship as a PartyRelationship, in both flavors.
+    *
+    * There is no JSON Schema for the resolved form (the rm and api schemas have PARTY_REF at source and target), so
+    * this method does not validate against a schema even if schemaValidate is true.
+    */
+   public PartyRelationshipDto parsePartyRelationshipDto(String json)
+   {
+      def map = new JsonSlurper().parseText(json)
+
+      if (map._type != 'PARTY_RELATIONSHIP')
+      {
+         throw new JsonParseException("_type PARTY_RELATIONSHIP required to parse a PARTY_RELATIONSHIP with resolved refs")
+      }
+
+      this.nsCounter = 1
+      return this.parsePARTY_RELATIONSHIPDto(map)
+   }
+
    public OrganizationDto parseOrganizationDto(String json)
    {
       def slurper = new JsonSlurper()

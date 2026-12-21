@@ -1,5 +1,6 @@
 package com.cabolabs.openehr.formats
 
+import com.cabolabs.openehr.dto_1_0_2.demographic.PartyRelationshipDto
 import com.cabolabs.openehr.dto_1_0_2.demographic.PersonDto
 import com.cabolabs.openehr.rm_1_0_2.demographic.PartyRelationship
 import groovy.json.JsonOutput
@@ -105,6 +106,65 @@ class PartyRelationshipParserTest extends GroovyTestCase
       ]
       def v = api().parseVersionJson(JsonOutput.toJson(version))
       assert v.data instanceof PartyRelationship
+   }
+
+   // -- Resolved references -----------------------------------------------------------
+   // What a client gets from the server with resolveRefs=true: the referenced parties at source and target.
+
+   void testParseResolvedRelationship()
+   {
+      def rel = new OpenEhrJsonParserQuick().parsePartyRelationshipDto(relationship(source: person(), target: person()))
+      assert rel instanceof PartyRelationshipDto
+      assert rel.source instanceof PersonDto
+      assert rel.target instanceof PersonDto
+   }
+
+   void testParseResolvedRelationshipDoesNotNeedTheApiFlavor()
+   {
+      assert api().parsePartyRelationshipDto(relationship(source: person(), target: person())) instanceof PartyRelationshipDto
+   }
+
+   void testParseResolvedRelationshipIsNotValidatedAgainstTheSchema()
+   {
+      // the schemas have PARTY_REF at source and target: validating would reject the resolved form
+      def rel = new OpenEhrJsonParserQuick(true).parsePartyRelationshipDto(relationship(source: person(), target: person()))
+      assert rel instanceof PartyRelationshipDto
+   }
+
+   void testParseResolvedRelationshipRequiresTheType()
+   {
+      assert reason { new OpenEhrJsonParserQuick().parsePartyRelationshipDto(JsonOutput.toJson([name: NAME])) } ==
+         '_type PARTY_RELATIONSHIP required to parse a PARTY_RELATIONSHIP with resolved refs'
+   }
+
+   void testParseResolvedRelationshipMissingSource()
+   {
+      assert reason { new OpenEhrJsonParserQuick().parsePartyRelationshipDto(relationship(target: person())) } == 'PARTY_RELATIONSHIP.source is required and must be an object'
+   }
+
+   void testParseResolvedRelationshipMissingTarget()
+   {
+      assert reason { new OpenEhrJsonParserQuick().parsePartyRelationshipDto(relationship(source: person())) } == 'PARTY_RELATIONSHIP.target is required and must be an object'
+   }
+
+   void testParseResolvedRelationshipSourceWithoutType()
+   {
+      assert reason { new OpenEhrJsonParserQuick().parsePartyRelationshipDto(relationship(source: [name: NAME], target: person())) } == '_type required for PARTY_RELATIONSHIP.source'
+   }
+
+   void testParseResolvedRelationshipTargetWithoutType()
+   {
+      assert reason { new OpenEhrJsonParserQuick().parsePartyRelationshipDto(relationship(source: person(), target: [name: NAME])) } == '_type required for PARTY_RELATIONSHIP.target'
+   }
+
+   void testSerializedResolvedRelationshipCanBeParsedByTheClient()
+   {
+      // server: serialize with the resolved parties; client: parse the response
+      def dto = new OpenEhrJsonParserQuick().parsePartyRelationshipDto(relationship(source: person(), target: person()))
+      def json = new OpenEhrJsonSerializer().serialize(dto)
+      def parsed = new OpenEhrJsonParserQuick().parsePartyRelationshipDto(json)
+      assert parsed.source instanceof PersonDto
+      assert parsed.target instanceof PersonDto
    }
 
    // -- RM flavor -------------------------------------------------------------------
