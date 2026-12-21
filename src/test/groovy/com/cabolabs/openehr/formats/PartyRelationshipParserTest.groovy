@@ -1,6 +1,6 @@
 package com.cabolabs.openehr.formats
 
-import com.cabolabs.openehr.dto_1_0_2.demographic.PartyRelationshipDto
+import com.cabolabs.openehr.dto_1_0_2.demographic.PersonDto
 import com.cabolabs.openehr.rm_1_0_2.demographic.PartyRelationship
 import groovy.json.JsonOutput
 import groovy.util.GroovyTestCase
@@ -52,39 +52,59 @@ class PartyRelationshipParserTest extends GroovyTestCase
       parser
    }
 
-   // -- DTO flavor ------------------------------------------------------------------
+   // -- API flavor -------------------------------------------------------------------
+   // The API receives PARTY_REF at source and target, so PARTY_RELATIONSHIP is parsed as the RM class, not as a DTO,
+   // in both flavors. Only the actors and the roles are DTOs in the API flavor.
 
-   void testDtoParsesActorsAtSourceAndTarget()
+   void testApiFlavorParsesRefsAtSourceAndTarget()
    {
-      def rel = api().parseJson(relationship(source: person(), target: person()))
-      assert rel instanceof PartyRelationshipDto
-      assert rel.source
-      assert rel.target
+      def rel = api().parseJson(relationship(source: ref(), target: ref()))
+      assert rel instanceof PartyRelationship
+      assert rel.source.id.value == 'cf9c8328-8e43-407a-bcb1-90bd88fd52f3'
+      assert rel.target.id.value == 'cf9c8328-8e43-407a-bcb1-90bd88fd52f3'
    }
 
-   void testDtoMissingSource()
+   void testApiFlavorStillParsesActorsAsDtos()
    {
-      assert reason { api().parseJson(relationship(target: person())) } == 'PARTY_RELATIONSHIP.source is required and must be an object'
+      assert api().parseJson(JsonOutput.toJson(person())) instanceof PersonDto
    }
 
-   void testDtoMissingTarget()
+   void testApiFlavorMissingSource()
    {
-      assert reason { api().parseJson(relationship(source: person())) } == 'PARTY_RELATIONSHIP.target is required and must be an object'
+      assert reason { api().parseJson(relationship(target: ref())) } == 'PARTY_RELATIONSHIP.source is required and must be an object'
    }
 
-   void testDtoSourceIsNotAnObject()
+   void testApiFlavorMissingTarget()
    {
-      assert reason { api().parseJson(relationship(source: 'x', target: person())) } == 'PARTY_RELATIONSHIP.source is required and must be an object'
+      assert reason { api().parseJson(relationship(source: ref())) } == 'PARTY_RELATIONSHIP.target is required and must be an object'
    }
 
-   void testDtoSourceWithoutType()
+   void testApiFlavorSourceIsNotAnObject()
    {
-      assert reason { api().parseJson(relationship(source: [name: NAME], target: person())) } == '_type required for PARTY_RELATIONSHIP.source'
+      assert reason { api().parseJson(relationship(source: 'x', target: ref())) } == 'PARTY_RELATIONSHIP.source is required and must be an object'
    }
 
-   void testDtoTargetWithoutType()
+   void testApiFlavorDoesNotAcceptAnActorAtSource()
    {
-      assert reason { api().parseJson(relationship(source: person(), target: [name: NAME])) } == '_type required for PARTY_RELATIONSHIP.target'
+      assert reason { api().parseJson(relationship(source: person(), target: ref())) } == 'PARTY_REF.id is required and must be an object'
+   }
+
+   void testApiFlavorVersionWithARelationshipParsesTheRmClass()
+   {
+      def version = [
+         _type: 'ORIGINAL_VERSION',
+         uid: [_type: 'OBJECT_VERSION_ID', value: '9624982a-9f42-41a5-9318-ae13d5f5031f::5530f100-71c2-43f4-a5f8-34735f94581c::1'],
+         commit_audit: [
+            system_id: 'test',
+            committer: [_type: 'PARTY_IDENTIFIED', name: 'Charles Atlas'],
+            time_committed: [value: '2015-01-20T19:30:22.765+01:00'],
+            change_type: [value: 'creation', defining_code: [terminology_id: [value: 'openehr'], code_string: '249']]
+         ],
+         lifecycle_state: [value: 'complete', defining_code: [terminology_id: [value: 'openehr'], code_string: '532']],
+         data: [_type: 'PARTY_RELATIONSHIP', name: NAME, archetype_node_id: 'at0001', source: ref(), target: ref()]
+      ]
+      def v = api().parseVersionJson(JsonOutput.toJson(version))
+      assert v.data instanceof PartyRelationship
    }
 
    // -- RM flavor -------------------------------------------------------------------
@@ -154,6 +174,16 @@ class PartyRelationshipParserTest extends GroovyTestCase
    void testRmFlavorWrongTargetTypeIsASchemaError()
    {
       assertSchemaErrorForWrongType(new OpenEhrJsonParserQuick(true), validatedRelationship(source: ref(), target: ref().plus(_type: 'FOO')), '$.target')
+   }
+
+   void testApiFlavorWithValidationParsesRefsAtSourceAndTarget()
+   {
+      // before, this was accepted by the schema and failed with a MissingMethodException for parsePARTY_REFDto
+      def parser = new OpenEhrJsonParserQuick(true)
+      parser.setSchemaFlavorAPI()
+      def rel = parser.parseJson(validatedRelationship(source: ref(), target: ref()))
+      assert rel instanceof PartyRelationship
+      assert !parser.jsonValidationErrors
    }
 
    void testApiFlavorWrongSourceTypeIsASchemaError()

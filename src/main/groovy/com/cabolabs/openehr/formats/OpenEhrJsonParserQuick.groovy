@@ -49,6 +49,14 @@ class OpenEhrJsonParserQuick {
    def schemaValidate = false
    def schemaFlavor = "rm" // rm | api
 
+   /**
+    * Types that the API receives as DTOs: the actors and the roles. PARTY_RELATIONSHIP is not one of them: the API
+    * receives a PARTY_REF at source and target (as the rm and api JSON Schemas say), so it is parsed as the RM class
+    * in both flavors. PartyRelationshipDto, with the referenced parties instead of the refs, is only used to
+    * serialize relationships with resolved references.
+    */
+   private static final List<String> API_DTO_TYPES = ['PERSON', 'ORGANISATION', 'GROUP', 'AGENT', 'ROLE']
+
    private int nsCounter = 0
 
    // https://javadoc.io/doc/com.networknt/json-schema-validator/1.0.51/com/networknt/schema/ValidationMessage.html
@@ -214,10 +222,7 @@ class OpenEhrJsonParserQuick {
 
       // For demographic classes that have refs in the RM flavor and the objects in the API flavor,
       // we need to if it's demographic and the API flavor is used, then the DTO parser should be used.
-      if (
-         ['PERSON', 'ORGANISATION', 'GROUP', 'AGENT', 'ROLE', 'PARTY_RELATIONSHIP'].contains(type) &&
-         this.schemaFlavor == 'api'
-      )
+      if (API_DTO_TYPES.contains(type) && this.schemaFlavor == 'api')
       {
          type += 'Dto'
       }
@@ -1365,10 +1370,7 @@ class OpenEhrJsonParserQuick {
 
          // For demographic classes that have refs in the RM flavor and the objects in the API flavor,
          // we need to if it's demographic and the API flavor is used, then the DTO parser should be used.
-         if (
-            ['PERSON', 'ORGANISATION', 'GROUP', 'AGENT', 'ROLE', 'PARTY_RELATIONSHIP'].contains(type) &&
-            this.schemaFlavor == 'api'
-         )
+         if (API_DTO_TYPES.contains(type) && this.schemaFlavor == 'api')
          {
             type += 'Dto'
          }
