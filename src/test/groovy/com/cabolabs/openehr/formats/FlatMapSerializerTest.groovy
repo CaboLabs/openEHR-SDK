@@ -145,4 +145,51 @@ class FlatMapSerializerTest extends GroovyTestCase {
          assert !map.containsKey(valuePath[0..-('value'.size() + 1)] + 'magnitude')
       }
    }
+
+   // finds the DV_DURATION objects in an RM object tree, without going up through parent
+   private List findDvDurations(Object o, Set seen = Collections.newSetFromMap(new IdentityHashMap()))
+   {
+      if (o == null || o instanceof String || o instanceof Number || o instanceof Boolean || !seen.add(o)) return []
+      if (o instanceof com.cabolabs.openehr.rm_1_0_2.data_types.quantity.date_time.DvDuration) return [o]
+      if (o instanceof Collection) return o.collectMany{ findDvDurations(it, seen) }
+      if (!o.getClass().name.startsWith('com.cabolabs.openehr.rm_1_0_2')) return []
+
+      return o.properties.findAll{ k, v -> !(k in ['parent', 'class']) }.values().collectMany{ findDvDurations(it, seen) }
+   }
+
+   private Map flatMapWithDuration(String duration)
+   {
+      String path = PS +"canonical_json"+ PS +"amd_assessment.en.v1.json"
+      String json = new File(getClass().getResource(path).toURI()).text
+      Composition c = (Composition)new OpenEhrJsonParser().parseJson(json)
+
+      def durations = findDvDurations(c)
+      assert durations.size() == 1
+      durations[0].value = duration // set after parsing, the parser would reject an invalid value
+
+      def flat = new FlatMapSerializer()
+      flat.serialize(c)
+      return flat.getSerializedMap()
+   }
+
+   private void assertDurationWithoutMagnitude(Map map, String duration)
+   {
+      def valuePaths = map.findAll{ k, v -> k.endsWith('/value/value') && v == duration }*.key
+      assert valuePaths.size() == 1, "${duration}: ${valuePaths}"
+      assert valuePaths[0].endsWith('/value')
+      assert !map.containsKey(valuePaths[0][0..-('value'.size() + 1)] + 'magnitude')
+   }
+
+   void testFlatMapNegativeDuration()
+   {
+      assertDurationWithoutMagnitude(flatMapWithDuration('-P2W3D'), '-P2W3D')
+   }
+
+   // an invalid value built in code doesn't break the serializer, the value is written as it is
+   void testFlatMapInvalidDuration()
+   {
+      ['P', 'P1.5Y', 'PT0,5S'].each { duration ->
+         assertDurationWithoutMagnitude(flatMapWithDuration(duration), duration)
+      }
+   }
 }

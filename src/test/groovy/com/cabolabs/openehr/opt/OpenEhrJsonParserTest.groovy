@@ -1509,4 +1509,120 @@ class OpenEhrJsonParserTest extends GroovyTestCase {
          }
       }
    }
+
+   private Map jsonMap(String file)
+   {
+      String path = PS +"canonical_json"+ PS + file
+      return (Map)new JsonSlurper().parseText(new File(getClass().getResource(path).toURI()).text)
+   }
+
+   private void eachDvDuration(Object o, Closure c)
+   {
+      if (o instanceof Map)
+      {
+         if (o._type == 'DV_DURATION') c(o)
+         o.values().each { eachDvDuration(it, c) }
+      }
+      else if (o instanceof List)
+      {
+         o.each { eachDvDuration(it, c) }
+      }
+   }
+
+   private List<String> causeMessages(Throwable e)
+   {
+      def messages = []
+      for (Throwable t = e; t != null; t = t.cause) messages << t.message
+      return messages
+   }
+
+   private void assertDurationRejected(String json, String shownValue)
+   {
+      [new OpenEhrJsonParser(), new OpenEhrJsonParserQuick()].each { parser ->
+
+         Throwable e = null
+         try
+         {
+            parser.parseJson(json)
+         }
+         catch (com.cabolabs.openehr.formats.JsonParseException ex)
+         {
+            e = ex
+         }
+
+         String name = parser.getClass().simpleName
+         assert e, "${name} should fail for ${shownValue}"
+         assert causeMessages(e).any{ it?.contains("DV_DURATION.value '${shownValue}' is not a valid ISO 8601 duration") }, "${name}: ${causeMessages(e)}"
+      }
+   }
+
+   // the value must be a JSON string, a number, boolean, object or array is rejected
+   void testJsonParserDurationValueNotString()
+   {
+      [5, 1.5, true, [:], ['P1D']].each { value ->
+
+         def map = jsonMap('referral.json')
+         eachDvDuration(map) { it.value = value }
+
+         assertDurationRejected(JsonOutput.toJson(map), "${value}") // as the parser message shows it
+      }
+   }
+
+   // DV_DURATION.value is mandatory
+   void testJsonParserDurationValueMissingOrNull()
+   {
+      def map = jsonMap('referral.json')
+      eachDvDuration(map) { it.value = null }
+      assertDurationRejected(JsonOutput.toJson(map), 'null')
+
+      map = jsonMap('referral.json')
+      eachDvDuration(map) { it.remove('value') }
+      assertDurationRejected(JsonOutput.toJson(map), 'null')
+   }
+
+   // observation with HISTORY.period, HISTORY.duration and an INTERVAL_EVENT with width
+   private Map observationWithDurations(String period, String duration, String width)
+   {
+      def map = jsonMap('minimal_observation.en.v1_instance_7696347.json')
+      def history = map.content[0].data
+
+      history.period   = [_type: 'DV_DURATION', value: period]
+      history.duration = [_type: 'DV_DURATION', value: duration]
+
+      def event = history.events[0]
+      event._type = 'INTERVAL_EVENT'
+      event.width = [_type: 'DV_DURATION', value: width]
+      event.math_function = [
+         _type: 'DV_CODED_TEXT',
+         value: 'mean',
+         defining_code: [terminology_id: [value: 'openehr'], code_string: '146']
+      ]
+
+      return map
+   }
+
+   void testJsonParserHistoryAndIntervalEventDurations()
+   {
+      String json = JsonOutput.toJson(observationWithDurations('PT1H', '-P2W3D', 'PT0.5S'))
+
+      [new OpenEhrJsonParser(), new OpenEhrJsonParserQuick()].each { parser ->
+
+         def c = parser.parseJson(json)
+         def history = c.content[0].data
+
+         assert history.period.value == 'PT1H'
+         assert history.period.magnitude == 3600
+         assert history.duration.value == '-P2W3D'
+         assert history.duration.magnitude == -17 * 86400
+         assert history.events[0].width.value == 'PT0.5S'
+         assert history.events[0].width.magnitude == 0.5
+      }
+   }
+
+   void testJsonParserInvalidHistoryAndIntervalEventDurations()
+   {
+      assertDurationRejected(JsonOutput.toJson(observationWithDurations('P', 'PT1H', 'PT1H')), 'P')
+      assertDurationRejected(JsonOutput.toJson(observationWithDurations('PT1H', 'P1YT', 'PT1H')), 'P1YT')
+      assertDurationRejected(JsonOutput.toJson(observationWithDurations('PT1H', 'PT1H', 'PT0,5S')), 'PT0,5S')
+   }
 }

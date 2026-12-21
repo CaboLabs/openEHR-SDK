@@ -116,14 +116,17 @@ class Iso8601Duration implements Comparable<Iso8601Duration> {
     */
    BigDecimal toSeconds()
    {
-      BigDecimal secondsInDay = TimeDefinitions.hoursInDay * TimeDefinitions.minutesInHour * TimeDefinitions.secondsInMinute
+      // BigDecimal from the start, multiplying the long components first could overflow
+      BigDecimal secondsInMinute = TimeDefinitions.secondsInMinute
+      BigDecimal secondsInHour   = secondsInMinute * TimeDefinitions.minutesInHour
+      BigDecimal secondsInDay    = secondsInHour * TimeDefinitions.hoursInDay
 
-      BigDecimal total = years   * TimeDefinitions.averageDaysInYear  * secondsInDay +
-                         months  * TimeDefinitions.nominalDaysInMonth * secondsInDay +
-                         weeks   * daysInWeek * secondsInDay +
-                         days    * secondsInDay +
-                         hours   * TimeDefinitions.minutesInHour * TimeDefinitions.secondsInMinute +
-                         minutes * TimeDefinitions.secondsInMinute +
+      BigDecimal total = BigDecimal.valueOf(years)   * TimeDefinitions.averageDaysInYear  * secondsInDay +
+                         BigDecimal.valueOf(months)  * TimeDefinitions.nominalDaysInMonth * secondsInDay +
+                         BigDecimal.valueOf(weeks)   * daysInWeek * secondsInDay +
+                         BigDecimal.valueOf(days)    * secondsInDay +
+                         BigDecimal.valueOf(hours)   * secondsInHour +
+                         BigDecimal.valueOf(minutes) * secondsInMinute +
                          seconds
 
       return negative ? total.negate() : total
