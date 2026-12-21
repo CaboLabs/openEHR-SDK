@@ -49,6 +49,14 @@ class OpenEhrJsonParserQuick {
    def schemaValidate = false
    def schemaFlavor = "rm" // rm | api
 
+   /**
+    * Types that the API receives as DTOs: the actors and the roles. PARTY_RELATIONSHIP is not one of them: the API
+    * receives a PARTY_REF at source and target (as the rm and api JSON Schemas say), so it is parsed as the RM class
+    * in both flavors. PartyRelationshipDto, with the referenced parties instead of the refs, is only used to
+    * serialize relationships with resolved references.
+    */
+   private static final List<String> API_DTO_TYPES = ['PERSON', 'ORGANISATION', 'GROUP', 'AGENT', 'ROLE']
+
    private int nsCounter = 0
 
    // https://javadoc.io/doc/com.networknt/json-schema-validator/1.0.51/com/networknt/schema/ValidationMessage.html
@@ -214,10 +222,7 @@ class OpenEhrJsonParserQuick {
 
       // For demographic classes that have refs in the RM flavor and the objects in the API flavor,
       // we need to if it's demographic and the API flavor is used, then the DTO parser should be used.
-      if (
-         ['PERSON', 'ORGANISATION', 'GROUP', 'AGENT', 'ROLE', 'PARTY_RELATIONSHIP'].contains(type) &&
-         this.schemaFlavor == 'api'
-      )
+      if (API_DTO_TYPES.contains(type) && this.schemaFlavor == 'api')
       {
          type += 'Dto'
       }
@@ -840,6 +845,29 @@ class OpenEhrJsonParserQuick {
       return this.parsePERSONDto(map)
    }
 
+   /**
+    * Parses a PARTY_RELATIONSHIP with its references resolved, as the server returns it when it is asked to resolve
+    * the refs (resolveRefs=true): source and target are the referenced parties, not PARTY_REFs.
+    *
+    * It is not what the API receives. For a POST or PUT, source and target are PARTY_REF and parseJson parses the
+    * relationship as a PartyRelationship, in both flavors.
+    *
+    * There is no JSON Schema for the resolved form (the rm and api schemas have PARTY_REF at source and target), so
+    * this method does not validate against a schema even if schemaValidate is true.
+    */
+   public PartyRelationshipDto parsePartyRelationshipDto(String json)
+   {
+      def map = new JsonSlurper().parseText(json)
+
+      if (map._type != 'PARTY_RELATIONSHIP')
+      {
+         throw new JsonParseException("_type PARTY_RELATIONSHIP required to parse a PARTY_RELATIONSHIP with resolved refs")
+      }
+
+      this.nsCounter = 1
+      return this.parsePARTY_RELATIONSHIPDto(map)
+   }
+
    public OrganizationDto parseOrganizationDto(String json)
    {
       def slurper = new JsonSlurper()
@@ -919,6 +947,21 @@ class OpenEhrJsonParserQuick {
    // TODO: parse identity dto
 
 
+   /**
+    * PARTY_RELATIONSHIP.source and .target are mandatory (1..1) and are objects: a PARTY_REF in the RM flavor
+    * and an actor in the DTO flavor.
+    */
+   private Map requirePartyRelationshipEnd(Map map, String attribute)
+   {
+      def end = map[attribute]
+      if (!(end instanceof Map))
+      {
+         throw new JsonParseException("PARTY_RELATIONSHIP.${attribute} is required and must be an object")
+      }
+      return end
+   }
+
+
    private PartyRelationshipDto parsePARTY_RELATIONSHIPDto(Map map)
    {
       def rel = new PartyRelationshipDto()
@@ -939,14 +982,24 @@ class OpenEhrJsonParserQuick {
       }
 
 
-      def type = map.source._type
+      def source = this.requirePartyRelationshipEnd(map, 'source')
+      def type = source._type
+      if (!type)
+      {
+         throw new JsonParseException("_type required for PARTY_RELATIONSHIP.source")
+      }
       def method = 'parse'+ type +'Dto'
-      rel.source = this."$method"(map.source)
+      rel.source = this."$method"(source)
 
 
-      type = map.target._type
+      def target = this.requirePartyRelationshipEnd(map, 'target')
+      type = target._type
+      if (!type)
+      {
+         throw new JsonParseException("_type required for PARTY_RELATIONSHIP.target")
+      }
       method = 'parse'+ type +'Dto'
-      rel.target = this."$method"(map.target)
+      rel.target = this."$method"(target)
 
 
       if (map.time_validity)
@@ -981,9 +1034,9 @@ class OpenEhrJsonParserQuick {
          rel.details = this."$method"(map.details, rel)
       }
 
-      rel.source = this.parsePARTY_REF(map.source)
+      rel.source = this.parsePARTY_REF(this.requirePartyRelationshipEnd(map, 'source'))
 
-      rel.target = this.parsePARTY_REF(map.target)
+      rel.target = this.parsePARTY_REF(this.requirePartyRelationshipEnd(map, 'target'))
 
       if (map.time_validity)
       {
@@ -1340,10 +1393,7 @@ class OpenEhrJsonParserQuick {
 
          // For demographic classes that have refs in the RM flavor and the objects in the API flavor,
          // we need to if it's demographic and the API flavor is used, then the DTO parser should be used.
-         if (
-            ['PERSON', 'ORGANISATION', 'GROUP', 'AGENT', 'ROLE', 'PARTY_RELATIONSHIP'].contains(type) &&
-            this.schemaFlavor == 'api'
-         )
+         if (API_DTO_TYPES.contains(type) && this.schemaFlavor == 'api')
          {
             type += 'Dto'
          }
@@ -1610,6 +1660,11 @@ class OpenEhrJsonParserQuick {
 
       p.namespace = json.namespace
       p.type = json.type
+
+      if (!(json.id instanceof Map))
+      {
+         throw new JsonParseException("PARTY_REF.id is required and must be an object")
+      }
 
       String type = json.id._type
       if (!type)

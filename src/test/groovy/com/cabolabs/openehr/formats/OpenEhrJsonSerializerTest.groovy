@@ -656,27 +656,33 @@ class OpenEhrJsonSerializerTest extends GroovyTestCase {
          )
       )
 
+      // The DTO is used to serialize a relationship with the referenced parties resolved (resolveRefs=true),
+      // it is not received by the API: source and target are PARTY_REF there, so the DTO is not parsed back.
       def serializer = new OpenEhrJsonSerializer()
       def string = serializer.serialize(rel)
-      println string
 
-      def parser = new OpenEhrJsonParserQuick(false)
-      parser.setSchemaFlavorAPI()
-      def rel_out = parser.parseJson(string)
+      def json = new groovy.json.JsonSlurper().parseText(string)
 
-      assert rel_out.source instanceof PersonDto
-      assert rel_out.target instanceof PersonDto
+      assert json._type == 'PARTY_RELATIONSHIP'
+      assert json.source._type == 'PERSON'
+      assert json.source.uid.value == rel.source.uid.value
+      assert json.target._type == 'PERSON'
+      assert json.target.uid.value == rel.target.uid.value
 
-
-      def rmRel = rel_out.toPartyRelationship()
+      // the DTO can be converted to the RM class, which has the refs
+      def rmRel = rel.toPartyRelationship()
       assert rmRel.source instanceof PartyRef
       assert rmRel.target instanceof PartyRef
 
       // uid in the DTO is equals to the id in the REF
-      assert rel_out.source.uid.value == rmRel.source.id.value
-      assert rel_out.target.uid.value == rmRel.target.id.value
+      assert rel.source.uid.value == rmRel.source.id.value
+      assert rel.target.uid.value == rmRel.target.id.value
 
-      println serializer.serialize(rmRel)
+      // and the RM class is what the API receives and parses: refs at source and target
+      def parsed = new OpenEhrJsonParserQuick(false).parseJson(serializer.serialize(rmRel))
+      assert parsed instanceof PartyRelationship
+      assert parsed.source.id.value == rmRel.source.id.value
+      assert parsed.target.id.value == rmRel.target.id.value
    }
 
    void testRoleSerialization()
