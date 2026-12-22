@@ -118,9 +118,22 @@ class RmValidator2 {
    // the namespace is where the OPT is stored/cached, allows to implement multi-tenancy
    RmValidationReport dovalidate(Locatable rm_object, String namespace)
    {
+      // precondition: the template id is needed to find the OPT, without it there is nothing to validate against
+      String type = rm_object.getClass().getSimpleName()
+
       if (!rm_object.archetype_details)
       {
-         return locatable_missing_archetype_details(rm_object)
+         throw new InvalidObjectMetadataException("${type} doesn't have 'archetype_details' which is required for validating RM instances")
+      }
+
+      if (!rm_object.archetype_details.template_id)
+      {
+         throw new InvalidObjectMetadataException("${type} doesn't have 'archetype_details.template_id' which is required for validating RM instances")
+      }
+
+      if (!rm_object.archetype_details.template_id.value)
+      {
+         throw new InvalidObjectMetadataException("${type} doesn't have 'archetype_details.template_id.value' which is required for validating RM instances")
       }
 
       String template_id = rm_object.archetype_details.template_id.value
@@ -2794,15 +2807,5 @@ class RmValidator2 {
             report.addError(parent.dataPath + dv_path, "is not present but is required by existence")
          }
       }
-   }
-
-   // ================================================================
-   // General errors
-
-   RmValidationReport locatable_missing_archetype_details(Locatable rm_object)
-   {
-      def report = new RmValidationReport()
-      report.addError("/archetype_details", "${rm_object.getClass().getSimpleName()} doesn't have 'archetype_details' which is required for validating RM instances")
-      return report
    }
 }

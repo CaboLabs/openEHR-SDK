@@ -367,6 +367,9 @@ class FlatMapSerializer {
          // _null is considered a property in Element because of the method is_null()
          if (['class', 'parent', '_null', 'path', 'dataPath'].contains(prop)) return
 
+         // DV_DURATION.magnitude is computed from the value, it's not an attribute
+         if (dv instanceof DvDuration && prop == 'magnitude') return
+
          if (val == null || val == []) return // false is a valid value
 
          // DVs with nested DVs like interval or ordinal

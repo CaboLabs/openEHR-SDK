@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Test OPT: a FOLDER with subfolders, copied from generic_folder and edited by hand-->
+<template xmlns="http://schemas.openehr.org/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <language>
+    <terminology_id>
+      <value>ISO_639-1</value>
+    </terminology_id>
+    <code_string>en</code_string>
+  </language>
+  <description>
+    <original_author id="description" />
+    <original_author id="text" />
+    <original_author id="date">2022-09-26</original_author>
+    <original_author id="organization">CaboLabs</original_author>
+    <original_author id="name">Pablo Pazos</original_author>
+    <original_author id="language">en English</original_author>
+    <original_author id="email">pablo.pazos@cabolabs.com</original_author>
+    <lifecycle_state>Draft</lifecycle_state>
+    <other_details id="description" />
+    <other_details id="text" />
+    <other_details id="lastExportDate">09/26/2022 23:12:40</other_details>
+    <details>
+      <language>
+        <terminology_id>
+          <value>ISO_639-1</value>
+        </terminology_id>
+        <code_string>en</code_string>
+      </language>
+      <purpose>Conformance Verification</purpose>
+    </details>
+  </description>
+  <template_id>
+    <value>nested_folder</value>
+  </template_id>
+  <concept>at0000</concept>
+  <definition>
+    <rm_type_name>FOLDER</rm_type_name>
+    <occurrences>
+      <lower_included>true</lower_included>
+      <upper_included>true</upper_included>
+      <lower_unbounded>false</lower_unbounded>
+      <upper_unbounded>false</upper_unbounded>
+      <lower>1</lower>
+      <upper>1</upper>
+    </occurrences>
+    <node_id>at0000</node_id>
+    <attributes xsi:type="C_MULTIPLE_ATTRIBUTE">
+      <rm_attribute_name>folders</rm_attribute_name>
+      <existence>
+        <lower_included>true</lower_included>
+        <upper_included>true</upper_included>
+        <lower_unbounded>false</lower_unbounded>
+        <upper_unbounded>false</upper_unbounded>
+        <lower>0</lower>
+        <upper>1</upper>
+      </existence>
+      <children xsi:type="C_ARCHETYPE_ROOT">
+        <rm_type_name>FOLDER</rm_type_name>
+        <occurrences>
+          <lower_included>true</lower_included>
+          <upper_included>true</upper_included>
+          <lower_unbounded>false</lower_unbounded>
+          <upper_unbounded>false</upper_unbounded>
+          <lower>1</lower>
+          <upper>1</upper>
+        </occurrences>
+        <node_id>at0000</node_id>
+        <attributes xsi:type="C_MULTIPLE_ATTRIBUTE">
+          <rm_attribute_name>folders</rm_attribute_name>
+          <existence>
+            <lower_included>true</lower_included>
+            <upper_included>true</upper_included>
+            <lower_unbounded>false</lower_unbounded>
+            <upper_unbounded>false</upper_unbounded>
+            <lower>0</lower>
+            <upper>1</upper>
+          </existence>
+          <children xsi:type="C_COMPLEX_OBJECT">
+            <rm_type_name>FOLDER</rm_type_name>
+            <occurrences>
+              <lower_included>true</lower_included>
+              <upper_included>true</upper_included>
+              <lower_unbounded>false</lower_unbounded>
+              <upper_unbounded>false</upper_unbounded>
+              <lower>1</lower>
+              <upper>1</upper>
+            </occurrences>
+            <node_id>at0001</node_id>
+          </children>
+          <cardinality>
+            <is_ordered>true</is_ordered>
+            <is_unique>false</is_unique>
+            <interval>
+              <lower_included>true</lower_included>
+              <lower_unbounded>false</lower_unbounded>
+              <upper_unbounded>true</upper_unbounded>
+              <lower>0</lower>
+            </interval>
+          </cardinality>
+        </attributes>
+        <archetype_id><value>openEHR-EHR-FOLDER.sub.v1</value></archetype_id>
+        <term_definitions code="at0000"><items id="text">subfolder</items><items id="description">subfolder</items></term_definitions>
+        <term_definitions code="at0001"><items id="text">sub-subfolder</items><items id="description">sub-subfolder</items></term_definitions>
+      </children>
+      <cardinality>
+        <is_ordered>true</is_ordered>
+        <is_unique>false</is_unique>
+        <interval>
+          <lower_included>true</lower_included>
+          <lower_unbounded>false</lower_unbounded>
+          <upper_unbounded>true</upper_unbounded>
+          <lower>0</lower>
+        </interval>
+      </cardinality>
+    </attributes>
+    <archetype_id>
+      <value>openEHR-EHR-FOLDER.generic.v1</value>
+    </archetype_id>
+    <template_id>
+      <value>nested_folder</value>
+    </template_id>
+    <term_definitions code="at0000">
+      <items id="description">nested folders</items>
+      <items id="text">nested folders</items>
+    </term_definitions>
+    <term_definitions code="at0001">
+      <items id="description">subfolder</items>
+      <items id="text">subfolder</items>
+    </term_definitions>
+    <term_definitions code="at0002">
+      <items id="description">sub-subfolder</items>
+      <items id="text">sub-subfolder</items>
+    </term_definitions>
+  </definition>
+</template>
+

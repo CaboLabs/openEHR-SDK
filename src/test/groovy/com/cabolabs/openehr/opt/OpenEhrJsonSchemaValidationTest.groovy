@@ -82,6 +82,257 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
       }
    }
 
+   // DV_DATE, DV_TIME and DV_DATE_TIME inherit accuracy from DV_ABSOLUTE_QUANTITY as DV_AMOUNT.
+   // RM 1.0.3 redefines it as DV_DURATION in DV_TEMPORAL.
+   private static final Map TEMPORAL_VALUES = [
+      DV_DATE:      '2020-01-15',
+      DV_TIME:      '10:30:00',
+      DV_DATE_TIME: '2020-01-15T10:30:00Z'
+   ]
+
+   private static final List AMOUNTS = [
+      [_type: 'DV_QUANTITY', magnitude: 2.0, units: 'd'],
+      [_type: 'DV_COUNT', magnitude: 2],
+      [_type: 'DV_PROPORTION', numerator: 1.0, denominator: 2.0, type: 0],
+      [_type: 'DV_DURATION', value: 'P2D']
+   ]
+
+   private Set<ValidationMessage> validateAccuracy(String flavor, String version, String type, Map accuracy)
+   {
+      def element = [
+         _type: 'ELEMENT',
+         name: [_type: 'DV_TEXT', value: 'element'],
+         archetype_node_id: 'at0001',
+         value: [_type: type, value: TEMPORAL_VALUES[type], accuracy: accuracy]
+      ]
+      def status = [
+         _type: 'EHR_STATUS',
+         uid: [_type: 'HIER_OBJECT_ID', value: '8c8a1d0e-4f6b-4b52-9a57-0c1e6f3b2a11'],
+         name: [_type: 'DV_TEXT', value: 'status'],
+         archetype_node_id: 'openEHR-EHR-EHR_STATUS.test.v1',
+         archetype_details: [
+            archetype_id: [value: 'openEHR-EHR-EHR_STATUS.test.v1'],
+            rm_version: version
+         ],
+         subject: [_type: 'PARTY_SELF'],
+         is_queryable: true,
+         is_modifiable: true,
+         other_details: [
+            _type: 'ITEM_TREE',
+            name: [_type: 'DV_TEXT', value: 'tree'],
+            archetype_node_id: 'at0002',
+            items: [element]
+         ]
+      ]
+      return new JsonInstanceValidation(flavor, version).validate(status)
+   }
+
+   void testTemporalAccuracyIsDvAmountIn102()
+   {
+      ['rm', 'api'].each { flavor ->
+         TEMPORAL_VALUES.keySet().each { type ->
+            AMOUNTS.each { accuracy ->
+               def errors = validateAccuracy(flavor, '1.0.2', type, accuracy)
+               assert !errors, "$flavor 1.0.2 $type with accuracy ${accuracy._type}: $errors"
+            }
+         }
+      }
+   }
+
+   void testTemporalAccuracyRejectsNonDvAmountIn102()
+   {
+      ['rm', 'api'].each { flavor ->
+         TEMPORAL_VALUES.keySet().each { type ->
+            assert validateAccuracy(flavor, '1.0.2', type, [_type: 'DV_TEXT', value: 'two days'])
+            assert validateAccuracy(flavor, '1.0.2', type, [_type: 'FOO', value: 'P2D'])
+            assert validateAccuracy(flavor, '1.0.2', type, [value: 'P2D'])
+         }
+      }
+   }
+
+   void testTemporalAccuracyIsDvDurationSince103()
+   {
+      ['rm', 'api'].each { flavor ->
+         ['1.0.3', '1.0.4', '1.1.0'].each { version ->
+            TEMPORAL_VALUES.keySet().each { type ->
+               def errors = validateAccuracy(flavor, version, type, AMOUNTS[3])
+               assert !errors, "$flavor $version $type with accuracy DV_DURATION: $errors"
+               assert validateAccuracy(flavor, version, type, AMOUNTS[0]), "$flavor $version $type accepted DV_QUANTITY"
+            }
+         }
+      }
+   }
+
+   // When a required _type is missing, that is the only error: the object must not be
+   // validated against every type it could have been.
+   void testMissingRequiredTypeReportsOnlyTheMissingType()
+   {
+      ['rm', 'api'].each { flavor ->
+         ['1.0.2', '1.0.3', '1.0.4', '1.1.0'].each { version ->
+            def status = [
+               _type: 'EHR_STATUS',
+               uid: [value: 'zz'],
+               name: [_type: 'DV_TEXT', value: 'status'],
+               archetype_node_id: 'openEHR-EHR-EHR_STATUS.test.v1',
+               archetype_details: [
+                  archetype_id: [value: 'openEHR-EHR-EHR_STATUS.test.v1'],
+                  rm_version: version
+               ],
+               subject: [_type: 'PARTY_SELF'],
+               is_queryable: true,
+               is_modifiable: true
+            ]
+
+            def errors = new JsonInstanceValidation(flavor, version).validate(status)
+            assert errors*.message == ['$.uid._type: is missing but it is required'], "$flavor $version: $errors"
+         }
+      }
+   }
+
+   void testMissingTypeAtTheRootReportsOnlyTheMissingType()
+   {
+      ['rm', 'api'].each { flavor ->
+         ['1.0.2', '1.0.3', '1.0.4', '1.1.0'].each { version ->
+            def errors = new JsonInstanceValidation(flavor, version).validate([foo: 'bar'])
+            assert errors*.message == ['$._type: is missing but it is required'], "$flavor $version: $errors"
+         }
+      }
+   }
+
+   private static final List FLAVORS = ['rm', 'api']
+   private static final List VERSIONS = ['1.0.2', '1.0.3', '1.0.4', '1.1.0']
+
+   private Map ehrStatusWith(String version, Map otherDetails)
+   {
+      [
+         _type: 'EHR_STATUS',
+         uid: [_type: 'HIER_OBJECT_ID', value: '8c8a1d0e-4f6b-4b52-9a57-0c1e6f3b2a11'],
+         name: [_type: 'DV_TEXT', value: 'status'],
+         archetype_node_id: 'openEHR-EHR-EHR_STATUS.test.v1',
+         archetype_details: [
+            archetype_id: [value: 'openEHR-EHR-EHR_STATUS.test.v1'],
+            rm_version: version
+         ],
+         subject: [_type: 'PARTY_SELF'],
+         is_queryable: true,
+         is_modifiable: true,
+         other_details: otherDetails
+      ]
+   }
+
+   void testUnknownTypeAtTheRootIsRejected()
+   {
+      FLAVORS.each { flavor ->
+         VERSIONS.each { version ->
+            def errors = new JsonInstanceValidation(flavor, version).validate([_type: 'WHATEVER', q: 1])
+            assert errors.size() == 1 && errors.first().message.startsWith('$._type:'), "$flavor $version: $errors"
+         }
+      }
+   }
+
+   void testUnknownTypeInElementValueIsRejected()
+   {
+      FLAVORS.each { flavor ->
+         VERSIONS.each { version ->
+            def status = ehrStatusWith(version, [
+               _type: 'ITEM_TREE',
+               name: [_type: 'DV_TEXT', value: 'tree'],
+               archetype_node_id: 'at0002',
+               items: [[
+                  _type: 'ELEMENT',
+                  name: [_type: 'DV_TEXT', value: 'element'],
+                  archetype_node_id: 'at0001',
+                  value: [_type: 'FOO', x: 1]
+               ]]
+            ])
+            def errors = new JsonInstanceValidation(flavor, version).validate(status)
+            assert errors.any { it.message.startsWith('$.other_details.items[0].value._type:') }, "$flavor $version: $errors"
+         }
+      }
+   }
+
+   void testUnknownTypeInHistoryEventsIsRejected()
+   {
+      FLAVORS.each { flavor ->
+         VERSIONS.each { version ->
+            def history = [
+               _type: 'HISTORY',
+               name: [_type: 'DV_TEXT', value: 'history'],
+               archetype_node_id: 'at0001',
+               origin: [value: '2020-01-15T10:30:00Z'],
+               events: [[_type: 'FOO', x: 1]]
+            ]
+            def errors = new JsonInstanceValidation(flavor, version).validate(history)
+            assert errors.any { it.message.startsWith('$.events[0]._type:') }, "$flavor $version: $errors"
+         }
+      }
+   }
+
+   // root types are validated as themselves, not rejected as unknown
+   void testRootTypesAreDispatched()
+   {
+      def types = ['FOLDER', 'COMPOSITION', 'EHR_STATUS', 'PERSON', 'ORGANISATION', 'GROUP', 'AGENT', 'ROLE', 'PARTY_RELATIONSHIP']
+      FLAVORS.each { flavor ->
+         VERSIONS.each { version ->
+            types.each { type ->
+               def errors = new JsonInstanceValidation(flavor, version).validate([_type: type, not_an_attribute: 1])
+               assert !errors.any { it.message.startsWith('$._type:') }, "$flavor $version $type: $errors"
+               assert errors.any { it.message.contains('not_an_attribute') }, "$flavor $version $type: $errors"
+            }
+         }
+      }
+   }
+
+   private Set<ValidationMessage> validateElementValue(String flavor, String version, String type, String value)
+   {
+      def status = ehrStatusWith(version, [
+         _type: 'ITEM_TREE',
+         name: [_type: 'DV_TEXT', value: 'tree'],
+         archetype_node_id: 'at0002',
+         items: [[
+            _type: 'ELEMENT',
+            name: [_type: 'DV_TEXT', value: 'element'],
+            archetype_node_id: 'at0001',
+            value: [_type: type, value: value]
+         ]]
+      ])
+      return new JsonInstanceValidation(flavor, version).validate(status)
+   }
+
+   // the schemas that constrain the format of DV_TIME.value and DV_DURATION.value
+   private static final List SCHEMAS_WITH_TIME_FORMATS = [['rm', '1.0.2'], ['api', '1.0.2'], ['rm', '1.0.3']]
+
+   private void assertValues(String type, List valid, List invalid)
+   {
+      SCHEMAS_WITH_TIME_FORMATS.each { flavor, version ->
+         valid.each { value ->
+            def errors = validateElementValue(flavor, version, type, value)
+            assert !errors, "$flavor $version $type '$value' should be valid: $errors"
+         }
+         invalid.each { value ->
+            assert validateElementValue(flavor, version, type, value), "$flavor $version $type '$value' should be invalid"
+         }
+      }
+   }
+
+   // RM 1.0.2 Support IM, assumed types: the W designator can be combined with the others
+   void testDurationValues()
+   {
+      assertValues('DV_DURATION',
+         ['P1D', 'P2W', 'P1W2D', 'P2W14D', 'P12M51W14D', 'P1Y2W', 'P1WT1H', 'P1Y2M3DT4H5M6S', 'PT36H', 'PT0.5S', '-P1D'],
+         ['P', 'PT', 'P1YT', 'P1DT', '1Y', 'P1.5Y2M', 'PT0,5S', 'P1D2W', 'PT1S1H', 'two days'])
+   }
+
+   // RM 1.0.2 Iso8601_time.valid_iso8601_time: basic, extended and partial forms, optional timezone
+   void testTimeValues()
+   {
+      assertValues('DV_TIME',
+         ['10:30:00', '00:00:00', '23:59:59', '10:30:00.123',
+          '10:30:00Z', '10:30:00+02:00', '10:30:00-0300', '10:30:00+02',
+          '103000', '103000Z', '10:30', '1030', '10', '10:30Z'],
+         ['24:00:00', '240000', '23:59:60', '10:30:00,123', '25:00:00', '10:61:00', '10:30:61', '10:3', '10:30:0', '10:30:00+25:00', '10.5', 'noon'])
+   }
+
    void testValidation102InvalidAdmin()
    {
       //def uri = 'https://gist.githubusercontent.com/pieterbos/81651d2d7a5041a130ecb21b0a852e39/raw/2f31b9c7067bccf192256358da868ee8fbc7239a/OpenEHR%2520RM%2520json%2520schema,%2520with%2520default%2520instances%2520of%2520objects%2520addedcorrectly.json'
