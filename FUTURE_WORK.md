@@ -52,6 +52,20 @@ schema checked, because RM instances can be created in memory, with no JSON.
 - **Performance.** Look for small time savings in the validation path, for
   example in `RmValidator2` and in the date/time parsing.
 
+- **Validation error paths (#260).** `RmValidationReport` errors don't have a
+  single shape: the two-argument `addError(path, error)` stores the key `path`,
+  and the three-argument one stores `dataPath` and `optPath`. The missing value
+  error also points to the data value and not to the missing attribute. The
+  cause is the report, not the parsers: `RmValidator2` calculates `dataPath` on
+  the RM nodes while it validates, so the error paths are the same whichever
+  parser (or generator) created the instance.
+  openEHR-CLI and EHRServerNG don't read `dataPath` or `path` from the errors:
+  both treat each error as an opaque map. The CLI prints it, and EHRServerNG
+  turns it into a string with `toString()` for the `details` of the 422
+  response (`OpenEhrRestService.validate_locatable`, `ApiResponsesService`).
+  So the keys can be changed freely in code, but the text of the errors that the
+  API clients see changes with them.
+
 ## JSON schemas
 
 - `JsonInstanceValidation.schema_versions` maps `rm_1.0.4` to the
