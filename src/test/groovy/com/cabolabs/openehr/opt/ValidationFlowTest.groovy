@@ -1013,9 +1013,11 @@ class ValidationFlowTest extends GroovyTestCase {
 
       // SETUP RM VALIDATOR
       RmValidator2 validator = new RmValidator2(opt_manager)
-      RmValidationReport report = validator.dovalidate(folder, 'com.cabolabs.openehr_opt.namespaces.default')
 
-      assert report.errors
+      // missing metadata is a precondition failure, the OPT can't be located
+      shouldFail(InvalidObjectMetadataException) {
+         validator.dovalidate(folder, 'com.cabolabs.openehr_opt.namespaces.default')
+      }
    }
 
 

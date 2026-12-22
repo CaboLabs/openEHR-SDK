@@ -421,7 +421,8 @@ class RmInstanceGenerator {
 
       // subfolders
 
-      def oa = opt.definition.attributes.find{ it.rmAttributeName == 'folders' }
+      // the folders of this folder, not of the root of the OPT, or each subfolder would find the folders of the root again (#239)
+      def oa = o.attributes.find{ it.rmAttributeName == 'folders' }
 
       if (oa)
       {
@@ -438,7 +439,7 @@ class RmInstanceGenerator {
             throw new Exception("The multiple attribute at ${oa.templateDataPath} has a lower cardinality constraint of ${oa.cardinality.interval.lower} but there are no children objects defined in the template, so the instance generator can't generate any more. If some content is required in a container, then at least one content object should be defined in the OPT.")
          }
 
-         def folders = processAttributeChildren(oa, opt.definition.archetypeId)
+         def folders = processAttributeChildren(oa, parent_arch_id)
 
          // it is possible the cardinality upper is lower than the items generated because there are more alternatives
          // defined than the upper, here we cut the elements to the upper, this check should be on any collection attribute
@@ -1377,7 +1378,8 @@ class RmInstanceGenerator {
          // TODO: call generate_DV_TEXT
       }
 
-      if (add_archetype_details)
+      // archetype_details only for archetype roots, a node inside an archetype has no archetype id (empty is an invalid ArchetypeId)
+      if (add_archetype_details && o.archetypeId)
       {
          loc.archetype_details = new Archetyped(
             archetype_id: new ArchetypeId(
