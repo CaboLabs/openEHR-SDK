@@ -318,16 +318,11 @@ class RmValidator2 {
 
       RmValidationReport report = new RmValidationReport()
 
-      // ARCHETYPE_SLOT children are unresolved pointers - the template doesn't say what
-      // archetype fills them, so there isn't enough information to check existence,
-      // cardinality or occurrences here without risking false positives. This is a
-      // template-authoring gap (an unresolved slot), not something the validator can
-      // fix on its own - the fix is for whoever authors/completes the template to
-      // resolve or remove the slot.
-      if (cma.children?.any { it.type == 'ARCHETYPE_SLOT' })
-      {
-         return report
-      }
+      // ARCHETYPE_SLOT children are unresolved pointers: the template doesn't say what archetype
+      // fills them, so the items that fill a slot can't be validated. The other children of the
+      // same attribute are resolved constraints and are validated as usual, so only the slot
+      // itself is skipped, not the attribute or its siblings.
+      List<ObjectNode> slots = cma.children?.findAll { it.type == 'ARCHETYPE_SLOT' } ?: []
 
       //println cma.cardinality.interval
       //println cma.dataPath +" size: "+ container.size()
@@ -361,7 +356,7 @@ class RmValidator2 {
       //   2. the count should be in c_object.occurrences
       // So the occurrences are validated in the parent attribute, not in the same node validation!
       def sibling_count, rm_objects_with_same_node_id, name_report, check_attr_name
-      for (ObjectNode c_object: cma.children)
+      for (ObjectNode c_object: cma.children.findAll { it.type != 'ARCHETYPE_SLOT' })
       {
          rm_objects_with_same_node_id = []
 
@@ -517,7 +512,7 @@ class RmValidator2 {
          // Find all the cobjs that match the archetypeId or nodeId of the item, but also have the same name or name constraint
          alternative_cobjs = []
 
-         for (ObjectNode c_object: cma.children)
+         for (ObjectNode c_object: cma.children.findAll { it.type != 'ARCHETYPE_SLOT' })
          {
             if (c_object.type == 'C_ARCHETYPE_ROOT') check_attr_name = 'archetypeId'
             else check_attr_name = 'nodeId'
@@ -562,6 +557,13 @@ class RmValidator2 {
 
 
          // ===================================================================
+
+         // the item matches no resolved child: if it has the type of a slot it can be filling the slot,
+         // that is not resolved by the template so there is nothing to validate it against
+         if (!alternative_cobjs && slots.any { it.rmTypeName == classToRm(item.getClass().getSimpleName()) })
+         {
+            continue
+         }
 
          // there is an object in the data that is not defined in the template
          if (!alternative_cobjs)
