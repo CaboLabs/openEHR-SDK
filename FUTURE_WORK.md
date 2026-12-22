@@ -38,6 +38,17 @@ Ideas and known gaps that are not part of the current work. Project wide.
   full date/times for patterns that forbid parts (`yyyy-mm-ddTXX:XX:XX`) and
   sometimes leaves required values null.
 
+## XML support
+
+- **XML support will be removed from the SDK** (`OpenEhrXmlParser`,
+  `OpenEhrXmlSerializer` and the XML instance generators). No XML-versus-JSON
+  differences need to be fixed in the meantime. For example, the XML parser reads a
+  missing `value` as `''` and the JSON parsers read it as null.
+- When it is removed, review the comma as a fraction separator. The parser and
+  validator accept it only because the canonical XML fixtures and the XML
+  generators use it (`20210718T193321,704-0300`). The JSON schemas already
+  reject it. With no XML left, the parser can accept only the dot.
+
 ## Validation process
 
 The data goes through: JSON schema validation, parse into an RM instance,
