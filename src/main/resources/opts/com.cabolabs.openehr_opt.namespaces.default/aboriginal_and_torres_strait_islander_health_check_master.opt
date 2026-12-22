@@ -23100,7 +23100,7 @@ Where multiple dosages are expressed, the 'Pattern sequence' makes the order in 
                           <lower_included>true</lower_included>
                           <lower_unbounded>false</lower_unbounded>
                           <upper_unbounded>true</upper_unbounded>
-                          <lower>1</lower>
+                          <lower>0</lower>
                         </interval>
                       </cardinality>
                     </attributes>
@@ -25373,7 +25373,7 @@ Where multiple dosages are expressed, the 'Pattern sequence' makes the order in 
                           <lower_included>true</lower_included>
                           <lower_unbounded>false</lower_unbounded>
                           <upper_unbounded>true</upper_unbounded>
-                          <lower>1</lower>
+                          <lower>0</lower>
                         </interval>
                       </cardinality>
                     </attributes>
@@ -30341,7 +30341,7 @@ Note: More data elements will be needed in future to record detailed genetic mar
                           <lower_included>true</lower_included>
                           <lower_unbounded>false</lower_unbounded>
                           <upper_unbounded>true</upper_unbounded>
-                          <lower>1</lower>
+                          <lower>0</lower>
                         </interval>
                       </cardinality>
                     </attributes>
@@ -39183,7 +39183,7 @@ Where multiple dosages are expressed, the 'Pattern sequence' makes the order in 
                       <lower_included>true</lower_included>
                       <lower_unbounded>false</lower_unbounded>
                       <upper_unbounded>true</upper_unbounded>
-                      <lower>1</lower>
+                      <lower>0</lower>
                     </interval>
                   </cardinality>
                 </attributes>
@@ -43571,7 +43571,7 @@ If the anatomical location is included in the Problem/diagnosis name via precoor
                       <lower_included>true</lower_included>
                       <lower_unbounded>false</lower_unbounded>
                       <upper_unbounded>true</upper_unbounded>
-                      <lower>1</lower>
+                      <lower>0</lower>
                     </interval>
                   </cardinality>
                 </attributes>
@@ -44823,7 +44823,7 @@ If the anatomical location is included in the Problem/diagnosis name via precoor
                       <lower_included>true</lower_included>
                       <lower_unbounded>false</lower_unbounded>
                       <upper_unbounded>true</upper_unbounded>
-                      <lower>1</lower>
+                      <lower>0</lower>
                     </interval>
                   </cardinality>
                 </attributes>
@@ -45652,7 +45652,7 @@ If the anatomical location is included in the Problem/diagnosis name via precoor
                       <lower_included>true</lower_included>
                       <lower_unbounded>false</lower_unbounded>
                       <upper_unbounded>true</upper_unbounded>
-                      <lower>1</lower>
+                      <lower>0</lower>
                     </interval>
                   </cardinality>
                 </attributes>
@@ -46476,7 +46476,7 @@ If the anatomical location is included in the Problem/diagnosis name via precoor
                       <lower_included>true</lower_included>
                       <lower_unbounded>false</lower_unbounded>
                       <upper_unbounded>true</upper_unbounded>
-                      <lower>1</lower>
+                      <lower>0</lower>
                     </interval>
                   </cardinality>
                 </attributes>

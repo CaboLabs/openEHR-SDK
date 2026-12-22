@@ -118,23 +118,7 @@ class RmInstanceGeneratorTest extends GroovyTestCase {
          println it
       }
 
-      // This OPT is not semantically valid: some container attributes require at least one object (e.g. 1..*) but
-      // all their possible children are ARCHETYPE_SLOTs, which the OPT doesn't resolve. No instance created from the OPT
-      // can fill a slot, so the instance violates the cardinality of those containers, whatever the generator does.
-      // The OPT designer should lower the cardinality or resolve some of the slots.
-      // Those containers are the only ones that should have errors.
-      def invalid_containers = opt.nodes.values().flatten().collectMany { obj ->
-         obj.attributes.findAll { attr ->
-            attr.cardinality && attr.children &&
-            attr.children.every { it.type == 'ARCHETYPE_SLOT' } &&
-            !attr.cardinality.interval.lowerUnbounded && attr.cardinality.interval.lower > 0
-         }
-      }*.templatePath as Set
-
-      assert invalid_containers.size() == 4 // the OPT has 4 of these containers
-
-      assert report.errors.every { it.error.startsWith('Number of objects in container (0) violates the cardinality constraint') }
-      assert report.errors*.optPath as Set == invalid_containers
+      assert report.errors.size() == 0
    }
 
    void testRmIngenVersionRipple()

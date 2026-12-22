@@ -60,10 +60,21 @@ violation to the OPT designer, instead of finding them when validating data.
 |---|---|
 | A container attribute with a lower cardinality bound above 0 (e.g. `1..*`) must have at least one child that is not an `ARCHETYPE_SLOT`. A slot is not resolved by the OPT, so an instance created from the OPT can't fill it. | Lower the cardinality or resolve some of the slots. |
 
-Known case: `aboriginal_and_torres_strait_islander_health_check_master.opt` has 4
-containers with only slots as children and cardinality `1..*`
-(`RmInstanceGeneratorTest.testRmIngenVersionAboriginal` expects exactly those
-cardinality errors).
+The detection of this rule over a parsed OPT is in `OptSemanticRulesTest`, with
+the fixture `opts_invalid/.../invalid_slot_only_cardinality_en_v1.opt` (the
+container `items` with cardinality `1..*` and one slot as the only child), which
+should fail the strict validation when the check is added to the OPT load. The
+check must report the path of each container.
+
+Bundled OPTs that break the rule today (containers counted by template path):
+`amd_treatment`, `Resumo de consulta ab_CN1_v1`, `GECCO_core`,
+`COVID-19_Pneumonia_Diagnosis_and_Treatment__7th_edition`,
+`Adverse reaction risk item R1`, `NDS - SBAR_Care_Home.v0.0` (1 each),
+`Heart Failure Clinic First Visit Summary_invalid_annotations`,
+`Antenatal - first visit`, `NCD - first visit` (3 each) and
+`aboriginal_and_torres_strait_islander_health_check_master-incomplete_for_ingen`
+(6). `aboriginal_and_torres_strait_islander_health_check_master` had 4 and was
+fixed by setting the lower bound of the cardinality to 0.
 
 ## Validation process
 
