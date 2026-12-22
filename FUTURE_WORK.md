@@ -4,24 +4,12 @@ Ideas and known gaps that are not part of the current work. Project wide.
 
 ## Date/time
 
-- **Conversion API from openEHR date/time values to Java types.** Strict
-  conversions with a check method before converting (`canConvert`) and specific
-  exceptions when a value can't be converted (invalid value, partial value,
-  missing time zone). Built on `com.cabolabs.openehr.temporal.TemporalValue`,
-  which keeps the components, the fraction digits as written, the zone and the
-  format.
-- **Calendar validity at conversion.** The JSON schemas check only the format
-  (see `JSON_SCHEMA_DATE_TIME.md`). Days that don't exist in a month
-  (`2024-02-30`) are rejected by `Iso8601Parser` during the OPT validation, and
-  must also be rejected by the conversion, because the conversion can be
-  called on instances that were not validated.
-- **#259: `DvDateTime.toDate()` reads the fraction as milliseconds** (`.5` becomes
-  5 ms). It should use the fraction digits. Natural first step of the conversion
-  API.
-- **Conversion gaps:** `DvDateTime.toDate()` fails on partial values and on the
-  basic date format. `DvDate.toLocalDate()` fails on `2024`, `2024-10` and
-  `20241017`. `DvTime.toLocalTime()` fails on `10`, `1030` and any value with a
-  zone.
+- **Conversion to Java types, done.** `DvDateTime.toDate()`, `DvDate.toLocalDate()` and
+  `DvTime.toLocalTime()` use `TemporalConverter`: the fraction is a decimal fraction (#259),
+  `canConvertTo...()` checks the conversion before it is called, and it throws
+  `InvalidTemporalValueException` or `PartialTemporalValueException`. Still missing:
+  conversions to other Java types (`LocalDateTime`, `Instant`, `OffsetDateTime`) and a
+  conversion that completes the partial values with a policy (start or end of the period).
 - **Persistence of partial values (Atomik).** Store a completed full date/time
   plus the precision, and rebuild the original openEHR value from both. Needs a
   completion policy (start or end of the period), a flag for the time zone and
