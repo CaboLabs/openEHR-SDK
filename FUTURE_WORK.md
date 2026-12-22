@@ -49,6 +49,22 @@ Ideas and known gaps that are not part of the current work. Project wide.
   generators use it (`20210718T193321,704-0300`). The JSON schemas already
   reject it. With no XML left, the parser can accept only the dot.
 
+## OPT semantic validity rules
+
+An OPT can be well formed (it parses) and still be invalid because its
+constraints contradict each other. This is not about the XML format. These rules
+should be recorded here and checked when the OPT is loaded, reporting each
+violation to the OPT designer, instead of finding them when validating data.
+
+| Rule | What to tell the designer |
+|---|---|
+| A container attribute with a lower cardinality bound above 0 (e.g. `1..*`) must have at least one child that is not an `ARCHETYPE_SLOT`. A slot is not resolved by the OPT, so an instance created from the OPT can't fill it. | Lower the cardinality or resolve some of the slots. |
+
+Known case: `aboriginal_and_torres_strait_islander_health_check_master.opt` has 4
+containers with only slots as children and cardinality `1..*`
+(`RmInstanceGeneratorTest.testRmIngenVersionAboriginal` expects exactly those
+cardinality errors).
+
 ## Validation process
 
 The data goes through: JSON schema validation, parse into an RM instance,

@@ -118,18 +118,23 @@ class RmInstanceGeneratorTest extends GroovyTestCase {
          println it
       }
 
-      // The generator doesn't fill the ARCHETYPE_SLOTs (they are unresolved references in the OPT), so the containers
-      // that only get their content from a slot are generated empty and violate their cardinality (e.g. 1..*).
-      // The validator checks the cardinality of the container and skips only the slot, so those are the only errors.
-      def objects = opt.nodes.values().flatten()
-      def not_from_slots = report.errors.findAll { error ->
-         // the template path of the container attribute is the path of its owner + / + the attribute name
-         int i = error.optPath.lastIndexOf('/')
-         def attr = objects.findAll { it.templatePath == error.optPath.substring(0, i) }*.getAttr(error.optPath.substring(i + 1)).find { it }
-         !(attr && attr.children.any { it.type == 'ARCHETYPE_SLOT' } && error.error.startsWith('Number of objects in container (0) violates the cardinality constraint'))
-      }
+      // This OPT is not semantically valid: some container attributes require at least one object (e.g. 1..*) but
+      // all their possible children are ARCHETYPE_SLOTs, which the OPT doesn't resolve. No instance created from the OPT
+      // can fill a slot, so the instance violates the cardinality of those containers, whatever the generator does.
+      // The OPT designer should lower the cardinality or resolve some of the slots.
+      // Those containers are the only ones that should have errors.
+      def invalid_containers = opt.nodes.values().flatten().collectMany { obj ->
+         obj.attributes.findAll { attr ->
+            attr.cardinality && attr.children &&
+            attr.children.every { it.type == 'ARCHETYPE_SLOT' } &&
+            !attr.cardinality.interval.lowerUnbounded && attr.cardinality.interval.lower > 0
+         }
+      }*.templatePath as Set
 
-      assert not_from_slots.size() == 0, "${not_from_slots}"
+      assert invalid_containers.size() == 4 // the OPT has 4 of these containers
+
+      assert report.errors.every { it.error.startsWith('Number of objects in container (0) violates the cardinality constraint') }
+      assert report.errors*.optPath as Set == invalid_containers
    }
 
    void testRmIngenVersionRipple()
