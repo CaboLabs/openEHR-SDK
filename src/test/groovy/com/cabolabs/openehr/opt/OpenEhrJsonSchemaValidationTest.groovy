@@ -319,18 +319,18 @@ class OpenEhrJsonSchemaValidationTest extends GroovyTestCase {
    void testDurationValues()
    {
       assertValues('DV_DURATION',
-         ['P1D', 'P2W', 'P1W2D', 'P2W14D', 'P12M51W14D', 'P1Y2W', 'P1WT1H', 'P1Y2M3DT4H5M6S', 'PT36H', 'PT0.5S', 'PT0,5S', '-P1D'],
-         ['P', 'PT', 'P1YT', 'P1DT', '1Y', 'P1.5Y2M', 'P1D2W', 'PT1S1H', 'two days'])
+         ['P1D', 'P2W', 'P1W2D', 'P2W14D', 'P12M51W14D', 'P1Y2W', 'P1WT1H', 'P1Y2M3DT4H5M6S', 'PT36H', 'PT0.5S', '-P1D'],
+         ['P', 'PT', 'P1YT', 'P1DT', '1Y', 'P1.5Y2M', 'PT0,5S', 'P1D2W', 'PT1S1H', 'two days'])
    }
 
    // RM 1.0.2 Iso8601_time.valid_iso8601_time: basic, extended and partial forms, optional timezone
    void testTimeValues()
    {
       assertValues('DV_TIME',
-         ['10:30:00', '00:00:00', '23:59:59', '23:59:60', '10:30:00.123', '10:30:00,123',
+         ['10:30:00', '00:00:00', '23:59:59', '10:30:00.123',
           '10:30:00Z', '10:30:00+02:00', '10:30:00-0300', '10:30:00+02',
           '103000', '103000Z', '10:30', '1030', '10', '10:30Z'],
-         ['24:00:00', '240000', '25:00:00', '10:61:00', '10:30:61', '10:3', '10:30:0', '10:30:00+25:00', '10.5', 'noon'])
+         ['24:00:00', '240000', '23:59:60', '10:30:00,123', '25:00:00', '10:61:00', '10:30:61', '10:3', '10:30:0', '10:30:00+25:00', '10.5', 'noon'])
    }
 
    void testValidation102InvalidAdmin()

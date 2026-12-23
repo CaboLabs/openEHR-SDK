@@ -1,7 +1,11 @@
 package com.cabolabs.openehr.rm_1_0_2.data_types.quantity.date_time
 
 import java.text.SimpleDateFormat
-import java.text.ParseException
+import com.cabolabs.openehr.temporal.TemporalConversionException
+import com.cabolabs.openehr.temporal.TemporalConverter
+import com.cabolabs.openehr.temporal.TemporalValue.Kind
+
+import java.time.ZoneId
 
 class DvDateTime extends DvTemporal {
 
@@ -31,64 +35,47 @@ class DvDateTime extends DvTemporal {
       return 0;
    }
 
-   // FIXME: the stored date should already by in ISO format, there is no need to try multiple formats
+   /**
+    * Checks if the value can be converted to a java.util.Date, call it before toDate().
+    * The value needs the year, the month, the day and the hour, e.g. 2024-10-17T10 or 20241017T1030, the minutes and
+    * seconds that are not in the value are 0. It can't be converted if it is not a valid ISO 8601 date/time or if it
+    * is a partial date/time without the hour (2024, 2024-10, 2024-10-17).
+    */
+   boolean canConvertToDate()
+   {
+      TemporalConverter.canConvert(this.value, Kind.DATE_TIME, Date)
+   }
+
+   /**
+    * The reason why the value can't be converted to a java.util.Date (InvalidTemporalValueException or
+    * PartialTemporalValueException), null if it can be converted. The exception is not thrown.
+    */
+   TemporalConversionException toDateProblem()
+   {
+      TemporalConverter.problem(this.value, Kind.DATE_TIME, Date)
+   }
+
+   /**
+    * Converts the value to a java.util.Date, it needs the year, the month, the day and the hour. Call canConvertToDate()
+    * before to know if it can be done. The fraction of the second is a decimal fraction (.5 is 500 ms).
+    * A value with time zone (Z, +02:00) is converted to its instant, a value without time zone is
+    * interpreted in the default time zone of the JVM, use toDate(ZoneId) to set the time zone.
+    *
+    * @throws InvalidTemporalValueException if the value is not a valid ISO 8601 date/time
+    * @throws PartialTemporalValueException if the value doesn't have the date and the hour
+    */
    Date toDate()
    {
-      def formats = ["yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
-                     "yyyy-MM-dd'T'HH:mm:ss.SSSX",
-                     "yyyy-MM-dd'T'HH:mm:ss.SSS",
+      TemporalConverter.toDate(this.value)
+   }
 
-                     "yyyy-MM-dd'T'HH:mm:ss,SSS'Z'", // seconds fraction alternative with comma
-                     "yyyy-MM-dd'T'HH:mm:ss,SSSX",
-                     "yyyy-MM-dd'T'HH:mm:ss,SSS",
-
-                     "yyyy-MM-dd'T'HH:mm:ss'Z'",
-                     "yyyy-MM-dd'T'HH:mm:ssX",
-                     "yyyy-MM-dd'T'HH:mm:ss",
-
-                     "yyyy-MM-dd'T'HH:mm'Z'",
-                     "yyyy-MM-dd'T'HH:mmX",
-                     "yyyy-MM-dd'T'HH:mm",
-
-                     "yyyy-MM-dd'T'HH'Z'",
-                     "yyyy-MM-dd'T'HHX",
-                     "yyyy-MM-dd'T'HH",
-
-                     "yyyyMMdd'T'HHmmss.SSS'Z'",         // basic formats ISO-8601
-                     "yyyyMMdd'T'HHmmss.SSSX",
-                     "yyyyMMdd'T'HHmmss.SSS",
-
-                     "yyyyMMdd'T'HHmmss,SSS'Z'",         // basic formats ISO-8601, seconds fraction alternatives with comma
-                     "yyyyMMdd'T'HHmmss,SSSX",
-                     "yyyyMMdd'T'HHmmss,SSS",
-
-                     "yyyyMMdd'T'HHmmss'Z'",
-                     "yyyyMMdd'T'HHmmssX",
-                     "yyyyMMdd'T'HHmmss",
-
-                     "yyyyMMdd'T'HHmm'Z'",
-                     "yyyyMMdd'T'HHmmX",
-                     "yyyyMMdd'T'HHmm",
-
-                     "yyyyMMdd'T'HH'Z'",
-                     "yyyyMMdd'T'HHX",
-                     "yyyyMMdd'T'HH"
-                     ]
-
-      def date
-      for (String format : formats)
-      {
-         try
-         {
-            SimpleDateFormat sdf = new SimpleDateFormat(format)
-            sdf.setLenient(false) // avoids heuristic parsing, enabling just exact parsing
-            date = sdf.parse(value) // returns the date but we'll not use it
-
-            return date
-         }
-         catch (ParseException e) {}
-      }
-
-      throw new Exception("Can't parse date value: ${value}")
+   /**
+    * Same as toDate(), with the same needs and exceptions (canConvertToDate() tells if it can be done), but the value
+    * without time zone is interpreted in the given zone. The zone is not used if the value has a time zone.
+    * If zone is null the default time zone of the JVM is used.
+    */
+   Date toDate(ZoneId zone)
+   {
+      TemporalConverter.toDate(this.value, zone)
    }
 }

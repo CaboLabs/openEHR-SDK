@@ -28,11 +28,9 @@ class DurationSchemaParserConsistencyTest extends GroovyTestCase {
 
    private static final List INVALID = [
       'P', 'PT', '-P', '-PT', 'P1YT', 'P1DT', '1Y', 'P1.5Y2M', 'P1.5Y', 'PT1.5H', 'PT1.5M', 'P1D2W', 'PT1S1H',
-      'PT.5S', 'PT1.S', '+P1D', 'p1d', 'P-1D', 'two days', ''
+      'PT.5S', 'PT1.S', '+P1D', 'p1d', 'P-1D', 'two days', '',
+      'PT0,5S', 'PT1,25S', '-PT0,5S', 'P1DT2H3M4,5S' // the decimal sign is a dot only
    ]
-
-   // valid for the JSON Schema, invalid for the parsers
-   private static final List COMMA_FRACTION = ['PT0,5S', 'PT1,25S', '-PT0,5S', 'P1DT2H3M4,5S']
 
    private String referralWithDuration(String duration)
    {
@@ -70,48 +68,10 @@ class DurationSchemaParserConsistencyTest extends GroovyTestCase {
       }
    }
 
-   void testCommaFractionOnlyValidForSchema()
-   {
-      SCHEMAS.each { flavor, version ->
-
-         COMMA_FRACTION.each { duration ->
-            assert schemaValid(flavor, version, duration), "schema $flavor $version should accept '$duration'"
-            assert !Iso8601Duration.isValid(duration), "parser should reject '$duration'"
-         }
-      }
-   }
-
-   // with schemaValidate, a comma fraction passes the schema and then fails in the parser
-   void testCommaFractionWithSchemaValidation()
-   {
-      COMMA_FRACTION.each { duration ->
-
-         [new OpenEhrJsonParser(true), new OpenEhrJsonParserQuick(true)].each { parser ->
-
-            parser.setSchemaFlavorRM()
-
-            Throwable e = null
-            try
-            {
-               parser.parseJson(referralWithDuration(duration))
-            }
-            catch (JsonParseException ex)
-            {
-               e = ex
-            }
-
-            String name = parser.getClass().simpleName
-            assert e, "$name should fail for '$duration'"
-            assert !parser.getJsonValidationErrors(), "$name schema should accept '$duration'"
-            assert causeMessages(e).any{ it?.contains("DV_DURATION.value '${duration}' is not a valid ISO 8601 duration") }
-         }
-      }
-   }
-
    // with schemaValidate, an invalid value is reported by the schema and never reaches the parser
    void testInvalidWithSchemaValidation()
    {
-      ['P', 'P1YT', 'P1.5Y2M', 'P1D2W'].each { duration ->
+      ['P', 'P1YT', 'P1.5Y2M', 'P1D2W', 'PT0,5S'].each { duration ->
 
          [new OpenEhrJsonParser(true), new OpenEhrJsonParserQuick(true)].each { parser ->
 
@@ -150,7 +110,7 @@ class DurationSchemaParserConsistencyTest extends GroovyTestCase {
             assert parser.parseJson(referralWithDuration(duration)), "$name should parse '$duration'"
          }
 
-         (INVALID + COMMA_FRACTION).each { duration ->
+         INVALID.each { duration ->
             shouldFail(JsonParseException) { parser.parseJson(referralWithDuration(duration)) }
          }
       }
